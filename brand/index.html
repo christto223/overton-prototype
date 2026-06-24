@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overton · Brand Fundamentals 01 · Logo &amp; Type</title>
+<meta name="description" content="Overton Real Estate brand fundamentals: the mark, the wordmark, the signature, and the type system. With downloadable assets.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='18' height='18' rx='5' fill='none' stroke='%23EDEFF2' stroke-width='2.4'/%3E%3Ccircle cx='27' cy='8' r='4' fill='%2357E6C5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0C10; --ink-2:#0E1116; --ink-3:#12161D;
+  --bone:#F4F2EC; --bone-2:#ECE9E0; --surface:#FFFFFF;
+  --text-dark:#EDEFF2; --muted-dark:#9AA3AE;
+  --text-light:#14171C; --muted-light:#5D6470;
+  --accent:#57E6C5; --accent-soft:rgba(87,230,197,.12); --accent-deep:#0E7E6B;
+  --border-d:rgba(255,255,255,.09); --border-l:rgba(20,23,28,.08);
+  --grad-dusk:linear-gradient(105deg,#6EE7D7 0%,#4AA8E8 60%,#7B8CF0 100%);
+  --radius:20px; --ease:cubic-bezier(.22,.8,.3,1);
+  --font-display:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --font-mono:'JetBrains Mono','SF Mono',monospace;
+  --container:min(1180px,92vw);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text-dark);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--ink)}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.container{width:var(--container);margin-inline:auto}
+
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:2000;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,2%)}40%{transform:translate(-3%,4%)}60%{transform:translate(2%,-2%)}80%{transform:translate(3%,3%)}}
+
+.eyebrow{font-family:var(--font-mono);font-size:.74rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:.9em}
+.eyebrow::before{content:"";width:2.2em;height:1px;background:currentColor;opacity:.6}
+.on-light .eyebrow{color:var(--accent-deep)}
+.serif-acc{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* ---- top bar ---- */
+.bar{position:fixed;inset:0 0 auto;z-index:1000;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.bar.scrolled{background:rgba(9,11,15,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:var(--border-d)}
+.bar-inner{width:var(--container);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+.bar-brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}
+.bar-brand svg{width:28px;height:28px}
+.bar-brand .dot{transition:transform .5s var(--ease)}
+.bar-brand:hover .dot{transform:translate(2.5px,-2.5px)}
+.bar-meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.22em;color:var(--muted-dark);text-transform:uppercase}
+
+/* ---- sections ---- */
+section{position:relative;scroll-margin-top:80px}
+.pad{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.sheet{position:relative;z-index:1;border-radius:clamp(22px,4vw,40px) clamp(22px,4vw,40px) 0 0;margin-top:calc(clamp(22px,4vw,40px) * -1)}
+.on-light{background:var(--bone);color:var(--text-light)}
+.on-dark{background:var(--ink)}
+.on-dark2{background:var(--ink-2)}
+
+.h-section{font-family:var(--font-display);font-weight:650;font-size:clamp(2rem,4vw,3.1rem);line-height:1.04;letter-spacing:-.035em;margin:1rem 0 1rem}
+.sub{font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--muted-dark);max-width:40em;line-height:1.7}
+.on-light .sub{color:var(--muted-light)}
+.sec-num{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.18em;color:var(--muted-dark);text-transform:uppercase}
+
+/* ---- hero ---- */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 0 5rem;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(80% 60% at 82% -5%,#101826 0%,transparent 55%),
+  radial-gradient(60% 50% at 8% 105%,#0B1512 0%,transparent 55%),
+  linear-gradient(180deg,#0B0E14,var(--ink) 70%)}
+.hero-lockup{margin:1.6rem 0 0;width:min(540px,86vw);height:auto}
+.hero h1{font-family:var(--font-display);font-weight:650;font-size:clamp(2.4rem,4.6vw,3.6rem);letter-spacing:-.04em;line-height:1.04;margin-top:2.4rem;max-width:14em}
+.hero .sub{margin-top:1.2rem}
+.hero-jump{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.4rem}
+.hero-jump a{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border-d);border-radius:999px;padding:.7em 1.3em;color:var(--muted-dark);transition:color .2s,border-color .2s,transform .2s}
+.hero-jump a:hover{color:var(--text-dark);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+
+/* ---- logo stages ---- */
+.stage{border:1px solid var(--border-d);border-radius:var(--radius);overflow:hidden;margin-top:2.6rem;background:var(--ink-2)}
+.stage-top{display:grid;place-items:center;padding:clamp(3rem,7vw,5.5rem) 2rem;background:
+  radial-gradient(60% 60% at 50% 40%,rgba(87,230,197,.05),transparent 70%)}
+.stage-top svg{width:min(420px,72vw);height:auto}
+.stage-cap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.3rem;border-top:1px solid var(--border-d);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)}
+.stage-cap b{color:var(--accent);font-weight:500}
+
+/* ---- mark grid (anatomy + clearspace) ---- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.6rem}
+.panel{border:1px solid var(--border-d);border-radius:var(--radius);background:var(--ink-2);padding:1.8rem;display:flex;flex-direction:column}
+.panel h3{font-family:var(--font-display);font-weight:650;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.4rem}
+.panel p{font-size:.92rem;color:var(--muted-dark);max-width:34em}
+.panel .art{flex:1;display:grid;place-items:center;padding:2rem 1rem 1rem;min-height:230px}
+.panel .art svg{width:min(280px,60vw);height:auto;overflow:visible}
+.anat .lbl{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;fill:var(--muted-dark);text-transform:uppercase}
+.anat .lead{stroke:var(--muted-dark);stroke-width:.6;stroke-dasharray:2 2;opacity:.6}
+.cs .guide{stroke:rgba(87,230,197,.5);stroke-width:1;stroke-dasharray:4 4;fill:none}
+.cs .unit{fill:rgba(87,230,197,.1);stroke:rgba(87,230,197,.5);stroke-width:.8}
+.cs .unit-lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;fill:var(--accent)}
+
+/* ---- treatments ---- */
+.treat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.6rem}
+.treat{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-d)}
+.treat .swatch{aspect-ratio:1;display:grid;place-items:center;padding:1.4rem}
+.treat .swatch svg{width:64px;height:64px}
+.treat .t-ink{background:var(--ink)}
+.treat .t-bone{background:var(--bone)}
+.treat .t-dusk{background:var(--grad-dusk)}
+.treat .t-photo{background:linear-gradient(168deg,#1A2440,#3A4E7C 55%,#B07A62)}
+.treat .cap{padding:.85rem 1rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);background:var(--ink-2)}
+.treat .cap b{display:block;color:var(--text-dark);font-weight:500;margin-bottom:.15rem;letter-spacing:.06em}
+
+/* ---- specs row ---- */
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.2rem}
+.spec{border:1px solid var(--border-d);border-radius:16px;background:var(--ink-2);padding:1.4rem 1.5rem}
+.spec .k{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)}
+.spec .v{font-family:var(--font-display);font-weight:650;font-size:1.5rem;letter-spacing:-.02em;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.spec .v small{font-size:.6em;color:var(--muted-dark);font-weight:500}
+
+/* ---- misuse ---- */
+.dont-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.6rem}
+.dont{border:1px solid var(--border-d);border-radius:16px;background:var(--ink-2);overflow:hidden}
+.dont .art{aspect-ratio:16/10;display:grid;place-items:center;background:var(--ink-3);position:relative}
+.dont .art svg{width:96px;height:96px;overflow:visible}
+.dont .art::after{content:"";position:absolute;top:.7rem;right:.7rem;width:22px;height:22px;border-radius:50%;
+  background:rgba(255,90,90,.14);border:1px solid rgba(255,90,90,.5)}
+.dont .art::before{content:"";position:absolute;top:1.18rem;right:1.18rem;width:9px;height:1.5px;background:#FF7A7A;z-index:2;transform:rotate(-45deg)}
+.dont p{padding:.9rem 1.1rem;font-size:.86rem;color:var(--muted-dark)}
+.dont p b{color:var(--text-dark);font-weight:600}
+
+/* ---- downloads ---- */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2.4rem}
+.dl{display:flex;align-items:center;gap:.9rem;border:1px solid var(--border-d);border-radius:14px;background:var(--ink-2);padding:1rem 1.1rem;transition:border-color .2s,transform .2s,background .2s}
+.dl:hover{border-color:rgba(87,230,197,.4);transform:translateY(-2px);background:var(--ink-3)}
+.dl .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;flex:none}
+.dl .ic svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dl .meta{min-width:0}
+.dl .nm{font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl .ty{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-dark);margin-top:.1rem}
+
+/* ============ TYPE ============ */
+.type-spec{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.6rem}
+.tcard{border:1px solid var(--border-l);border-radius:var(--radius);background:var(--surface);padding:1.9rem;position:relative;overflow:hidden}
+.tcard .glyph{font-size:4.4rem;line-height:1;color:var(--text-light)}
+.tcard .role{position:absolute;top:1.5rem;right:1.7rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-light)}
+.tcard .nm{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);margin-top:1.3rem}
+.tcard .desc{color:var(--muted-light);font-size:.95rem;margin-top:.55rem;max-width:30em}
+.tcard .wts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1.1rem}
+.tcard .wts span{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.06em;border:1px solid var(--border-l);border-radius:999px;padding:.35em .8em;color:var(--muted-light)}
+.tcard.disp .glyph{font-family:var(--font-display);font-weight:700;letter-spacing:-.04em}
+.tcard.body .glyph{font-family:var(--font-body);font-weight:400}
+.tcard.serif .glyph{font-family:var(--font-serif);font-style:italic}
+.tcard.mono .glyph{font-family:var(--font-mono);font-weight:500;font-size:3.4rem;letter-spacing:.02em}
+.tcard .sample{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--border-l);color:var(--text-light)}
+.tcard.disp .sample{font-family:var(--font-display);font-weight:650;font-size:1.5rem;letter-spacing:-.025em}
+.tcard.body .sample{font-family:var(--font-body);font-size:1.02rem;line-height:1.55}
+.tcard.serif .sample{font-family:var(--font-serif);font-style:italic;font-size:1.6rem}
+.tcard.mono .sample{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)}
+
+/* scale table */
+.scale{margin-top:2.6rem;border:1px solid var(--border-l);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.scale-row{display:grid;grid-template-columns:170px 1fr;gap:1.5rem;align-items:baseline;padding:1.15rem 1.7rem;border-top:1px solid var(--border-l)}
+.scale-row:first-child{border-top:none}
+.scale-row .meta{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light);line-height:1.5}
+.scale-row .meta b{display:block;color:var(--text-light);font-weight:600;letter-spacing:.04em;margin-bottom:.2rem;font-size:.7rem}
+.scale-row .demo{color:var(--text-light);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sd-xl{font-family:var(--font-display);font-weight:700;font-size:3.2rem;letter-spacing:-.045em;line-height:1}
+.sd-d{font-family:var(--font-display);font-weight:600;font-size:2.4rem;letter-spacing:-.04em}
+.sd-h1{font-family:var(--font-display);font-weight:600;font-size:1.9rem;letter-spacing:-.035em}
+.sd-h2{font-family:var(--font-display);font-weight:600;font-size:1.45rem;letter-spacing:-.03em}
+.sd-lede{font-family:var(--font-body);font-weight:400;font-size:1.2rem}
+.sd-body{font-family:var(--font-body);font-weight:400;font-size:1.0625rem}
+.sd-accent{font-family:var(--font-serif);font-style:italic;font-size:1.9rem}
+.sd-eye{font-family:var(--font-mono);font-weight:500;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep)}
+
+/* rules + code */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.6rem}
+.rule{border:1px solid var(--border-d);border-radius:16px;background:var(--ink-2);padding:1.5rem 1.6rem}
+.rule .n{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.rule h4{font-family:var(--font-display);font-weight:650;font-size:1.08rem;letter-spacing:-.01em;margin:.6rem 0 .4rem}
+.rule p{font-size:.9rem;color:var(--muted-dark)}
+.rule p em{font-family:var(--font-serif);font-style:italic;color:var(--text-dark)}
+
+.code{margin-top:2.4rem;border:1px solid var(--border-d);border-radius:16px;background:#070A0E;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.2rem;border-bottom:1px solid var(--border-d);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)}
+.copy-btn{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border-d);border-radius:8px;padding:.45em .9em;color:var(--text-dark);transition:border-color .2s,background .2s}
+.copy-btn:hover{border-color:rgba(87,230,197,.5);background:rgba(87,230,197,.08)}
+.copy-btn.done{color:var(--accent);border-color:rgba(87,230,197,.6)}
+.code pre{padding:1.2rem 1.3rem;overflow-x:auto;font-family:var(--font-mono);font-size:.78rem;line-height:1.7;color:#C8D0DA}
+.code .tok{color:var(--accent)}
+.code .str{color:#E5B583}
+
+footer{background:#07090C;padding:3rem 0 2.4rem;border-radius:clamp(22px,4vw,40px) clamp(22px,4vw,40px) 0 0;margin-top:calc(clamp(22px,4vw,40px) * -1);position:relative;z-index:1}
+.foot-inner{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark)}
+.foot-inner .fb{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:-.02em;text-transform:none;color:var(--text-dark)}
+.foot-inner .fb svg{width:22px;height:22px}
+
+/* ---- agent cards carousel ---- */
+.agents-rail{display:flex;gap:1.3rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2.6rem;padding-bottom:1.6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.agents-rail::-webkit-scrollbar{height:6px}
+.agents-rail::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px}
+.agent-slide{flex:0 0 clamp(232px,29vw,300px);scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1px solid var(--border-d);background:var(--ink);box-shadow:0 24px 60px -26px rgba(0,0,0,.75);transition:transform .35s var(--ease),box-shadow .35s var(--ease);text-decoration:none}
+.agent-slide:hover{transform:translateY(-6px);box-shadow:0 32px 70px -24px rgba(0,0,0,.85)}
+.agent-slide img{width:100%;height:auto;display:block}
+.agent-cap{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);border-top:1px solid var(--border-d)}
+.agent-cap b{color:var(--text-dark);font-weight:500}
+.agent-cap .dl{color:var(--accent)}
+.agents-note{margin-top:1.4rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted-dark);display:flex;align-items:center;gap:.7em}
+.agents-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(87,230,197,.9)}
+.agents-note b{color:var(--text-dark);font-weight:500}
+.agents-note a{color:var(--accent);text-decoration:none}
+.agents-note a:hover{text-decoration:underline}
+.agent-slide{cursor:zoom-in}
+.agent-cap .dl{text-decoration:none}
+.agent-cap .dl:hover{color:var(--text-dark)}
+
+/* ---- lightbox ---- */
+.lightbox{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(6,8,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lightbox.open{display:flex;animation:lbin .25s var(--ease)}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb-img{max-height:86vh;max-width:min(520px,90vw);width:auto;height:auto;border-radius:18px;box-shadow:0 50px 130px -30px #000;border:1px solid var(--border-d)}
+.lb-btn{position:absolute;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--border-d);color:var(--text-dark);border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;backdrop-filter:blur(8px)}
+.lb-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.lb-close{top:3vh;right:3vw;width:48px;height:48px;font-size:1.6rem;line-height:1}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);width:54px;height:54px;font-size:2rem;line-height:1}
+.lb-prev{left:max(3vw,1.5rem)}.lb-next{right:max(3vw,1.5rem)}
+.lb-prev:hover{transform:translateY(-50%) translateX(-2px)}.lb-next:hover{transform:translateY(-50%) translateX(2px)}
+.lb-dl{position:absolute;bottom:3.5vh;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--accent);border-radius:999px;padding:.7em 1.5em;text-decoration:none;box-shadow:0 6px 26px rgba(87,230,197,.28);transition:transform .2s,box-shadow .2s}
+.lb-dl:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 12px 40px rgba(87,230,197,.42)}
+@media (max-width:600px){.lb-prev,.lb-next{display:none}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .two,.rules,.type-spec{grid-template-columns:1fr}
+  .treat-grid{grid-template-columns:repeat(2,1fr)}
+  .specs,.dont-grid,.dl-grid{grid-template-columns:1fr 1fr}
+  .scale-row{grid-template-columns:130px 1fr;gap:1rem}
+}
+@media (max-width:560px){
+  .treat-grid,.specs,.dont-grid,.dl-grid{grid-template-columns:1fr}
+  .bar-meta{display:none}
+  .scale-row{grid-template-columns:1fr;gap:.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .grain{animation:none}
+}
+
+/* ---- 08 · Email ---- */
+.mail-rail{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:2.6rem}
+.mail-card{border-radius:20px;overflow:hidden;border:1px solid var(--border-d);background:var(--ink-2);box-shadow:0 24px 60px -26px rgba(0,0,0,.75);transition:transform .35s var(--ease),box-shadow .35s var(--ease);cursor:zoom-in}
+.mail-card:hover{transform:translateY(-6px);box-shadow:0 32px 70px -24px rgba(0,0,0,.85)}
+.mail-card:hover .mc-open{color:var(--text-dark)}
+.mail-frame{position:relative;width:100%;height:clamp(320px,40vw,440px);overflow:hidden;background:#0A0C10;border-bottom:1px solid var(--border-d)}
+.mail-frame iframe{position:absolute;top:0;left:0;width:600px;transform-origin:top left;pointer-events:none;border:0;background:#0A0C10}
+.mail-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(to bottom,rgba(10,12,16,0),rgba(10,12,16,.92));pointer-events:none}
+.mail-cap{padding:1rem 1.15rem 1.2rem}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mc-kind{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.mc-open{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);transition:color .2s}
+.mc-name{display:block;margin-top:.55rem;font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:-.02em;color:var(--text-dark)}
+@media (max-width:760px){.mail-rail{grid-template-columns:1fr}.mail-card{max-width:600px;margin-inline:auto;width:100%}}
+
+/* email lightbox */
+.elb{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(6,8,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.elb.open{display:flex;animation:lbin .25s var(--ease)}
+.elb-frame{width:min(600px,94vw);height:min(86vh,920px);border-radius:16px;overflow:hidden;border:1px solid var(--border-d);background:#0A0C10;box-shadow:0 50px 130px -30px #000}
+.elb-frame iframe{width:100%;height:100%;border:0;display:block}
+
+/* footer suite links */
+.foot-inner .foot-links{display:flex;gap:.9rem;flex-wrap:wrap}
+.foot-inner .foot-links a{color:var(--muted-dark);transition:color .2s}
+.foot-inner .foot-links a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <div class="bar-inner">
+    <a class="bar-brand" href="../index.html" aria-label="Overton Real Estate, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle class="dot" cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/></svg>
+      Overton
+    </a>
+    <span class="bar-meta">Brand Fundamentals 01 · Logo &amp; Type</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">The Overton brand · Fundamentals 01</p>
+    <svg class="hero-lockup" viewBox="0 0 190 56" role="img" aria-label="Overton">
+      <g transform="translate(4,3) scale(0.917)">
+        <rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/>
+        <circle cx="40" cy="9" r="5" fill="#57E6C5"/>
+      </g>
+      <text x="59" y="37" font-size="33" letter-spacing="-1.3" fill="#EDEFF2" style="font-family:var(--font-display);font-weight:700">Overton</text>
+    </svg>
+    <h1>The mark, the wordmark, and the type. <span class="serif-acc">The parts that travel.</span></h1>
+    <p class="sub">Everything here is a real, downloadable asset. The mark is built from pure geometry, so it stays sharp at any size, in any tool. The fonts are free and open licensed. Hand this page to a designer, a printer, or a developer and they have what they need.</p>
+    <div class="hero-jump">
+      <a href="#logo">The logo</a>
+      <a href="#treatments">Colour treatments</a>
+      <a href="#motion">Motion</a>
+      <a href="#agents">The team</a>
+      <a href="#email">Email</a>
+      <a href="#dont">Misuse</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#type">The type</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO ============ -->
+<section class="sheet on-dark2 pad" id="logo">
+  <div class="container">
+    <p class="sec-num reveal">01 · The logo</p>
+    <h2 class="h-section reveal">A window, and us <span class="serif-acc">just outside it.</span></h2>
+    <p class="sub reveal">The whole idea in one mark. A frame for the accepted way of doing things, and a single dot that has stepped beyond its edge. It is never loud. You have to notice it. That restraint is the point.</p>
+
+    <div class="stage reveal">
+      <div class="stage-top">
+        <svg viewBox="0 0 190 56" role="img" aria-label="Overton primary lockup">
+          <g transform="translate(4,3) scale(0.917)">
+            <rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/>
+            <circle cx="40" cy="9" r="5" fill="#57E6C5"/>
+          </g>
+          <text x="59" y="37" font-size="33" letter-spacing="-1.3" fill="#EDEFF2" style="font-family:var(--font-display);font-weight:700">Overton</text>
+        </svg>
+      </div>
+      <div class="stage-cap"><span>Primary lockup · <b>horizontal</b></span><span>Mark + Inter Tight 700 wordmark</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel reveal">
+        <div class="art anat">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Mark anatomy">
+            <rect x="40" y="58" width="74" height="74" rx="23" fill="none" stroke="#EDEFF2" stroke-width="9"/>
+            <circle cx="135" cy="42" r="13.6" fill="#57E6C5"/>
+            <line class="lead" x1="77" y1="95" x2="150" y2="120"/>
+            <text class="lbl" x="154" y="123">The window · the status quo</text>
+            <line class="lead" x1="135" y1="42" x2="150" y2="22"/>
+            <text class="lbl" x="154" y="25">Us · outside the frame</text>
+          </svg>
+        </div>
+        <h3>Anatomy</h3>
+        <p>Two elements, nothing more. The rounded frame holds the conventional. The dot sits beyond the top-right corner, close enough to belong to it, far enough to read as separate.</p>
+      </div>
+      <div class="panel reveal" style="transition-delay:.07s">
+        <div class="art cs">
+          <svg viewBox="0 0 240 150" role="img" aria-label="Clear space">
+            <rect class="guide" x="28" y="22" width="184" height="106"/>
+            <g transform="translate(86,52)">
+              <rect x="0" y="9" width="40" height="40" rx="12.5" fill="none" stroke="#EDEFF2" stroke-width="5"/>
+              <circle cx="51" cy="0" r="7.4" fill="#57E6C5"/>
+            </g>
+            <rect class="unit" x="60" y="52" width="14.8" height="14.8" rx="7.4"/>
+            <text class="unit-lbl" x="55" y="84">1×</text>
+            <line class="guide" x1="28" y1="40" x2="212" y2="40" style="opacity:.0"/>
+          </svg>
+        </div>
+        <h3>Clear space</h3>
+        <p>Keep a margin of at least one dot-diameter (1×) on every side. Nothing, type or edge or other logo, enters that zone. When in doubt, give it more room.</p>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec reveal"><p class="k">Min size · mark</p><p class="v">24<small>px</small></p></div>
+      <div class="spec reveal" style="transition-delay:.06s"><p class="k">Min size · lockup</p><p class="v">120<small>px wide</small></p></div>
+      <div class="spec reveal" style="transition-delay:.12s"><p class="k">Construction</p><p class="v">48<small>unit grid</small></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TREATMENTS ============ -->
+<section class="sheet on-dark pad" id="treatments">
+  <div class="container">
+    <p class="sec-num reveal">02 · Colour treatments</p>
+    <h2 class="h-section reveal">Four ways to wear it.</h2>
+    <p class="sub reveal">The dot stays lake glass aqua wherever colour is possible. Where it is not, the mark drops to a single ink, and its meaning still reads. Choose by background, never by mood.</p>
+
+    <div class="treat-grid">
+      <div class="treat reveal">
+        <div class="swatch t-ink"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#57E6C5"/></svg></div>
+        <div class="cap"><b>On dark</b>Bone frame · aqua dot</div>
+      </div>
+      <div class="treat reveal" style="transition-delay:.06s">
+        <div class="swatch t-bone"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#0A0C10" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#57E6C5"/></svg></div>
+        <div class="cap"><b>On light</b>Ink frame · aqua dot</div>
+      </div>
+      <div class="treat reveal" style="transition-delay:.12s">
+        <div class="swatch t-dusk"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#0A0C10" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#0A0C10"/></svg></div>
+        <div class="cap"><b>On colour</b>Single ink, full contrast</div>
+      </div>
+      <div class="treat reveal" style="transition-delay:.18s">
+        <div class="swatch t-photo"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#FFFFFF" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#FFFFFF"/></svg></div>
+        <div class="cap"><b>On photo</b>Single white, over a scrim</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <p class="sec-num reveal">The signature</p>
+      <h2 class="h-section reveal" style="margin-bottom:.6rem">Where the wordmark and the dot <span class="serif-acc">become one.</span></h2>
+      <p class="sub reveal">For closings, covers, and sign-offs. The period is the dot. The dot is us.</p>
+      <div class="stage reveal" style="margin-top:1.8rem">
+        <div class="stage-top">
+          <svg viewBox="0 0 210 64" role="img" aria-label="Overton signature">
+            <text x="6" y="47" font-size="46" letter-spacing="-2" fill="#EDEFF2" style="font-family:var(--font-display);font-weight:700">Overton<tspan fill="#57E6C5">.</tspan></text>
+          </svg>
+        </div>
+        <div class="stage-cap"><span>Signature · <b>Overton.</b></span><span>Real estate, outside the frame</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section class="sheet on-dark pad" id="motion">
+  <div class="container">
+    <p class="sec-num reveal">03 · Motion</p>
+    <h2 class="h-section reveal">The dot does <span class="serif-acc">the talking.</span></h2>
+    <p class="sub reveal">One character, two moments. In the mark, the dot struggles out of the window and settles into place. In the signature, it simply breathes as the period, on and on. Each comes three ways in the downloads: GIF for anywhere, WebP and MP4 for web (a fraction of the size, sharper).</p>
+
+    <div class="stage reveal">
+      <div class="stage-top"><img src="overton-logo.gif" alt="Overton logo animation: the dot escapes the window" style="width:min(300px,64vw);height:auto;border-radius:14px"></div>
+      <div class="stage-cap"><span>The logo · <b>the escape</b></span><span>480 × 480 · seamless loop</span></div>
+    </div>
+
+    <div class="stage reveal" style="margin-top:1.2rem">
+      <div class="stage-top" style="padding-block:clamp(2.4rem,5vw,3.8rem)"><img src="overton-signature.gif" alt="Overton signature animation: the dot lands as the period" style="width:min(700px,88vw);height:auto;border-radius:14px"></div>
+      <div class="stage-cap"><span>The signature · <b>the pulse</b></span><span>Inter Tight · seamless loop</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISUSE ============ -->
+<section class="sheet on-dark2 pad" id="dont">
+  <div class="container">
+    <p class="sec-num reveal">04 · Misuse</p>
+    <h2 class="h-section reveal">Six ways to break it.</h2>
+    <p class="sub reveal">The mark only works when it is left alone. If a treatment is not on the page above, it is not approved.</p>
+
+    <div class="dont-grid">
+      <div class="dont reveal">
+        <div class="art"><svg viewBox="0 0 48 48"><rect x="20" y="11" width="20" height="20" rx="6.3" fill="none" stroke="#9AA3AE" stroke-width="3.3"/><circle cx="29" cy="22" r="5" fill="#57E6C5"/></svg></div>
+        <p><b>Don&rsquo;t move the dot inside.</b> Outside the frame is the entire idea.</p>
+      </div>
+      <div class="dont reveal" style="transition-delay:.05s">
+        <div class="art"><svg viewBox="0 0 48 48" style="transform:rotate(22deg)"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#57E6C5"/></svg></div>
+        <p><b>Don&rsquo;t rotate it.</b> The window sits square to the world.</p>
+      </div>
+      <div class="dont reveal" style="transition-delay:.1s">
+        <div class="art"><svg viewBox="0 0 48 48" preserveAspectRatio="none" style="width:130px"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#57E6C5"/></svg></div>
+        <p><b>Don&rsquo;t stretch or distort.</b> Scale uniformly, always.</p>
+      </div>
+      <div class="dont reveal" style="transition-delay:.15s">
+        <div class="art"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#E5705A" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#C76FF0"/></svg></div>
+        <p><b>Don&rsquo;t recolour.</b> Bone, ink, white, and the aqua dot. Nothing else.</p>
+      </div>
+      <div class="dont reveal" style="transition-delay:.2s">
+        <div class="art"><svg viewBox="0 0 48 48"><defs><filter id="sh"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#57E6C5" flood-opacity="0.9"/></filter></defs><g filter="url(#sh)"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/><circle cx="40" cy="9" r="5" fill="#57E6C5"/></g></svg></div>
+        <p><b>Don&rsquo;t add effects.</b> No shadows, glows, gradients, or bevels.</p>
+      </div>
+      <div class="dont reveal" style="transition-delay:.25s">
+        <div class="art"><svg viewBox="0 0 48 48"><rect x="5" y="15" width="27" height="27" rx="8.5" fill="none" stroke="#EDEFF2" stroke-width="3.3"/><circle cx="13" cy="49" r="5" fill="#57E6C5"/></svg></div>
+        <p><b>Don&rsquo;t relocate the dot.</b> Top-right corner, every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOADS ============ -->
+<section class="sheet on-dark pad" id="downloads">
+  <div class="container">
+    <p class="sec-num reveal">05 · Downloads</p>
+    <h2 class="h-section reveal">Take the files.</h2>
+    <p class="sub reveal">SVG is vector: infinitely scalable, tiny, and editable in any design tool. The four marks are pure geometry and render anywhere. The lockups and signature use Inter Tight as live text, so outline the text on print handoff (one click in Figma or Illustrator).</p>
+
+    <div class="dl-grid">
+      <a class="dl reveal" href="overton-mark-on-dark.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Mark · on dark</span><span class="ty">SVG · geometry</span></span></a>
+      <a class="dl reveal" href="overton-mark-on-light.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Mark · on light</span><span class="ty">SVG · geometry</span></span></a>
+      <a class="dl reveal" href="overton-mark-mono-white.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Mark · mono white</span><span class="ty">SVG · one colour</span></span></a>
+      <a class="dl reveal" href="overton-mark-mono-ink.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Mark · mono ink</span><span class="ty">SVG · one colour</span></span></a>
+      <a class="dl reveal" href="overton-lockup-on-dark.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Lockup · on dark</span><span class="ty">SVG · mark + word</span></span></a>
+      <a class="dl reveal" href="overton-lockup-on-light.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Lockup · on light</span><span class="ty">SVG · mark + word</span></span></a>
+      <a class="dl reveal" href="overton-signature.svg" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Signature · Overton.</span><span class="ty">SVG · wordmark + dot</span></span></a>
+      <a class="dl reveal" href="overton-logo.gif" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Logo · the escape</span><span class="ty">GIF · loop · 1.4 MB</span></span></a>
+      <a class="dl reveal" href="overton-logo.webp" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Logo · the escape</span><span class="ty">WebP · loop · 186 KB</span></span></a>
+      <a class="dl reveal" href="overton-logo.mp4" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Logo · the escape</span><span class="ty">MP4 · video · 67 KB</span></span></a>
+      <a class="dl reveal" href="overton-signature.gif" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Signature · the pulse</span><span class="ty">GIF · loop · 1.1 MB</span></span></a>
+      <a class="dl reveal" href="overton-signature.webp" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Signature · the pulse</span><span class="ty">WebP · loop · 25 KB</span></span></a>
+      <a class="dl reveal" href="overton-signature.mp4" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Signature · the pulse</span><span class="ty">MP4 · video · 19 KB</span></span></a>
+      <a class="dl reveal" href="overton-type.css" download><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></span><span class="meta"><span class="nm">Type system</span><span class="ty">CSS · drop-in</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="sheet on-light pad" id="type">
+  <div class="container">
+    <p class="sec-num reveal">06 · The type</p>
+    <h2 class="h-section reveal">Four voices, <span class="serif-acc">one conversation.</span></h2>
+    <p class="sub reveal">A display face that argues, a body face that explains, a serif that raises an eyebrow, and a mono that handles the facts. All four are free and open licensed. Together they are unmistakably Overton.</p>
+
+    <div class="type-spec">
+      <div class="tcard disp reveal">
+        <span class="role">Display · headlines</span>
+        <p class="glyph">Aa</p>
+        <p class="nm">Inter Tight</p>
+        <p class="desc">The voice that does the arguing. Set tight, confident, modern. Headlines, the wordmark, and UI labels.</p>
+        <div class="wts"><span>600 Semibold</span><span>700 Bold</span><span>800 Extrabold</span></div>
+        <p class="sample">The window has moved.</p>
+      </div>
+      <div class="tcard body reveal" style="transition-delay:.06s">
+        <span class="role">Body · text</span>
+        <p class="glyph">Aa</p>
+        <p class="nm">Inter</p>
+        <p class="desc">The voice that explains. Quiet, highly readable, never in the way. Paragraphs, sub-copy, interface text.</p>
+        <div class="wts"><span>400 Regular</span><span>500 Medium</span><span>600 Semibold</span></div>
+        <p class="sample">Most brokerages compete inside the frame. We were built one step outside it.</p>
+      </div>
+      <div class="tcard serif reveal" style="transition-delay:.12s">
+        <span class="role">Accent · one word</span>
+        <p class="glyph">Aa</p>
+        <p class="nm">Instrument Serif</p>
+        <p class="desc">The raised eyebrow. One emphasised word per headline, set in italic. Never a whole line. Never body copy.</p>
+        <div class="wts"><span>400 Italic</span></div>
+        <p class="sample">outside the frame.</p>
+      </div>
+      <div class="tcard mono reveal" style="transition-delay:.18s">
+        <span class="role">Data · labels</span>
+        <p class="glyph">0a</p>
+        <p class="nm">JetBrains Mono</p>
+        <p class="desc">The receipts. Always uppercase, always tracked wide. Eyebrows, stats, figure labels, metadata.</p>
+        <div class="wts"><span>400 Regular</span><span>500 Medium</span></div>
+        <p class="sample">SOLD · 9 DAYS · 41 SHOWINGS</p>
+      </div>
+    </div>
+
+    <p class="sec-num reveal" style="margin-top:3.4rem">The scale</p>
+    <div class="scale reveal">
+      <div class="scale-row"><div class="meta"><b>Display XL</b>Inter Tight 700<br>96 / 0.95 / -0.045em</div><div class="demo sd-xl">Outside the frame</div></div>
+      <div class="scale-row"><div class="meta"><b>Display</b>Inter Tight 600<br>64 / 1.0 / -0.04em</div><div class="demo sd-d">Outside the frame</div></div>
+      <div class="scale-row"><div class="meta"><b>Heading 1</b>Inter Tight 600<br>44 / 1.04 / -0.035em</div><div class="demo sd-h1">Outside the frame</div></div>
+      <div class="scale-row"><div class="meta"><b>Heading 2</b>Inter Tight 600<br>32 / 1.1 / -0.03em</div><div class="demo sd-h2">Outside the frame</div></div>
+      <div class="scale-row"><div class="meta"><b>Accent</b>Instrument Serif italic<br>matches heading, +4%</div><div class="demo sd-accent">outside the frame</div></div>
+      <div class="scale-row"><div class="meta"><b>Lede</b>Inter 400<br>20 / 1.6</div><div class="demo sd-lede">A new name, a new posture, a media engine.</div></div>
+      <div class="scale-row"><div class="meta"><b>Body</b>Inter 400<br>17 / 1.65</div><div class="demo sd-body">A new name, a new posture, a media engine the rest of the market cannot copy.</div></div>
+      <div class="scale-row"><div class="meta"><b>Eyebrow / Label</b>JetBrains Mono 500<br>12 / 0.2em / UPPER</div><div class="demo sd-eye">Northern Michigan · Media first</div></div>
+    </div>
+
+    <p class="sec-num reveal" style="margin-top:3.4rem">Pairing rules</p>
+    <div class="rules">
+      <div class="rule reveal"><p class="n">Rule 01</p><h4>One serif word per headline.</h4><p>The italic accent is a scalpel. <em>One</em> word per headline earns the eye. A whole italic line throws it away.</p></div>
+      <div class="rule reveal" style="transition-delay:.06s"><p class="n">Rule 02</p><h4>Mono is always uppercase, always tracked.</h4><p>JetBrains Mono never appears in sentence case. Letter-spacing of 0.1em to 0.2em, every time. It is a label, not a paragraph.</p></div>
+      <div class="rule reveal" style="transition-delay:.12s"><p class="n">Rule 03</p><h4>Tighten as it grows.</h4><p>The bigger the display type, the tighter the tracking. Large headings sit near -0.045em. Body stays at zero.</p></div>
+      <div class="rule reveal" style="transition-delay:.18s"><p class="n">Rule 04</p><h4>Numbers are tabular.</h4><p>Prices, stats, and timers use tabular figures so columns line up and nothing jumps as values change.</p></div>
+    </div>
+
+    <p class="sec-num reveal" style="margin-top:3.4rem">Install</p>
+    <div class="code reveal">
+      <div class="code-head"><span>Paste into &lt;head&gt; · all four families</span><button class="copy-btn" id="copyBtn" type="button">Copy</button></div>
+      <pre id="codeBlock">&lt;<span class="tok">link</span> <span class="tok">rel</span>=<span class="str">"preconnect"</span> <span class="tok">href</span>=<span class="str">"https://fonts.googleapis.com"</span>&gt;
+&lt;<span class="tok">link</span> <span class="tok">rel</span>=<span class="str">"preconnect"</span> <span class="tok">href</span>=<span class="str">"https://fonts.gstatic.com"</span> <span class="tok">crossorigin</span>&gt;
+&lt;<span class="tok">link</span> <span class="tok">href</span>=<span class="str">"https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"</span> <span class="tok">rel</span>=<span class="str">"stylesheet"</span>&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENT CARDS ============ -->
+<section class="sheet on-dark2 pad" id="agents">
+  <div class="container">
+    <p class="sec-num reveal">07 · The brand, applied</p>
+    <h2 class="h-section reveal">The team, <span class="serif-acc">on cards.</span></h2>
+    <p class="sub reveal">An Instagram carousel that introduces the agents the way a media company would: each one collectible. Real headshots and real numbers, graded into Overton&rsquo;s duotone so four different photos read as one team. Tap any card to pop it out full size.</p>
+
+    <div class="agents-rail reveal" id="agentsRail">
+      <figure class="agent-slide" data-card="cards/00-cover.png" tabindex="0" role="button" aria-label="Enlarge the cover slide"><img src="cards/00-cover.png" alt="Overton agents carousel cover slide" loading="lazy"><figcaption class="agent-cap"><b>Cover</b><a class="dl" href="cards/00-cover.png" download>PNG &darr;</a></figcaption></figure>
+      <figure class="agent-slide" data-card="cards/01-sam-flamont.png" tabindex="0" role="button" aria-label="Enlarge Sam Flamont card"><img src="cards/01-sam-flamont.png" alt="Overton agent card: Sam Flamont, Founder and CEO" loading="lazy"><figcaption class="agent-cap"><b>Sam Flamont</b><a class="dl" href="cards/01-sam-flamont.png" download>PNG &darr;</a></figcaption></figure>
+      <figure class="agent-slide" data-card="cards/02-aubrey-vandemark.png" tabindex="0" role="button" aria-label="Enlarge Aubrey Vandemark card"><img src="cards/02-aubrey-vandemark.png" alt="Overton agent card: Aubrey Vandemark, Associate Broker" loading="lazy"><figcaption class="agent-cap"><b>Aubrey Vandemark</b><a class="dl" href="cards/02-aubrey-vandemark.png" download>PNG &darr;</a></figcaption></figure>
+      <figure class="agent-slide" data-card="cards/03-trent-sims.png" tabindex="0" role="button" aria-label="Enlarge Trent Sims card"><img src="cards/03-trent-sims.png" alt="Overton agent card: Trent Sims, Realtor" loading="lazy"><figcaption class="agent-cap"><b>Trent Sims</b><a class="dl" href="cards/03-trent-sims.png" download>PNG &darr;</a></figcaption></figure>
+      <figure class="agent-slide" data-card="cards/04-david-hricik.png" tabindex="0" role="button" aria-label="Enlarge David Hricik card"><img src="cards/04-david-hricik.png" alt="Overton agent card: David Hricik, Top Producer" loading="lazy"><figcaption class="agent-cap"><b>David Hricik</b><a class="dl" href="cards/04-david-hricik.png" download>PNG &darr;</a></figcaption></figure>
+    </div>
+
+    <p class="agents-note reveal">5 slides &middot; 1080 &times; 1350 &middot; ready to post &middot; <b>tap a card to enlarge</b> &middot; concept mock, swap copy anytime</p>
+    <p class="agents-note reveal">Story format 1080 &times; 1920 &middot; <a href="cards/stories/00-cover-story.png" download>Cover</a> &middot; <a href="cards/stories/01-sam-flamont-story.png" download>Sam</a> &middot; <a href="cards/stories/02-aubrey-vandemark-story.png" download>Aubrey</a> &middot; <a href="cards/stories/03-trent-sims-story.png" download>Trent</a> &middot; <a href="cards/stories/04-david-hricik-story.png" download>David</a></p>
+  </div>
+</section>
+
+<!-- ============ EMAIL ============ -->
+<section class="sheet on-dark pad" id="email">
+  <div class="container">
+    <p class="sec-num reveal">08 &middot; Email</p>
+    <h2 class="h-section reveal">The brand, <span class="serif-acc">in the inbox.</span></h2>
+    <p class="sub reveal">The same system, built for the one place every client still opens by hand. Dark, cinematic, dash-free, and coded to survive Outlook. These are live previews of the real files. Click either one to read it full size.</p>
+
+    <div class="mail-rail reveal">
+      <article class="mail-card" data-email="emails/recruiting.html" tabindex="0" role="button" aria-label="Open the agent recruiting email full size">
+        <div class="mail-frame"><iframe src="emails/recruiting.html" title="Agent recruiting email preview" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="mail-cap">
+          <div class="mc-top"><span class="mc-kind">Recruiting</span><span class="mc-open">Read it &rarr;</span></div>
+          <span class="mc-name">The middle of the window is crowded.</span>
+        </div>
+      </article>
+      <article class="mail-card" data-email="emails/property-release.html" tabindex="0" role="button" aria-label="Open the listing premiere email full size">
+        <div class="mail-frame"><iframe src="emails/property-release.html" title="Listing premiere email preview" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="mail-cap">
+          <div class="mc-top"><span class="mc-kind">Listing premiere</span><span class="mc-open">Read it &rarr;</span></div>
+          <span class="mc-name">The Light on Old Mission just premiered.</span>
+        </div>
+      </article>
+    </div>
+    <p class="agents-note reveal">2 templates &middot; 600px, table-based, Outlook-safe &middot; <b>click to read full size</b> &middot; open raw: <a href="emails/recruiting.html" target="_blank" rel="noopener">recruiting</a> &middot; <a href="emails/property-release.html" target="_blank" rel="noopener">premiere</a></p>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Card preview">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous card">&lsaquo;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next card">&rsaquo;</button>
+  <a class="lb-dl" id="lbDl" download>Download PNG</a>
+</div>
+
+<!-- email lightbox -->
+<div class="elb" id="emailLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Email preview">
+  <button class="lb-btn lb-close" id="elbClose" aria-label="Close">&times;</button>
+  <div class="elb-frame"><iframe id="elbFrame" title="Email full preview" src=""></iframe></div>
+  <a class="lb-dl" id="elbOpen" target="_blank" rel="noopener">Open in new tab</a>
+</div>
+
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <span class="fb">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="#EDEFF2" stroke-width="2.2"/><circle cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/></svg>
+      Overton
+    </span>
+    <span class="foot-links"><a href="../pitch.html">The pitch</a><a href="../index.html">Home</a><a href="../search.html">Search</a></span>
+    <span>Next: colour &amp; components</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var bar = document.getElementById("bar");
+  window.addEventListener("scroll", function(){ bar.classList.toggle("scrolled", window.scrollY > 24); }, {passive:true});
+  bar.classList.toggle("scrolled", window.scrollY > 24);
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold:.14, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  var copyBtn = document.getElementById("copyBtn");
+  var snippet = [
+    '<link rel="preconnect" href="https://fonts.googleapis.com">',
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">'
+  ].join("\n");
+  copyBtn.addEventListener("click", function(){
+    function done(){ copyBtn.textContent = "Copied"; copyBtn.classList.add("done"); setTimeout(function(){ copyBtn.textContent = "Copy"; copyBtn.classList.remove("done"); }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(snippet).then(done, done); }
+    else done();
+  });
+
+  /* ---- lightbox / popout ---- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".agent-slide"));
+  var cards = slides.map(function(s){ return s.getAttribute("data-card"); });
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbDl = document.getElementById("lbDl");
+  var idx = 0, lastFocus = null;
+  function show(i){
+    idx = (i + cards.length) % cards.length;
+    lbImg.src = cards[idx];
+    lbImg.alt = slides[idx].querySelector("img").alt;
+    lbDl.href = cards[idx];
+  }
+  function open(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function close(){
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  slides.forEach(function(s, i){
+    s.addEventListener("click", function(e){
+      if(e.target.closest(".dl")) return;   // let the download link work
+      open(i);
+    });
+    s.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(i); }
+    });
+  });
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function(){ show(idx-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ show(idx+1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) close(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") close();
+    else if(e.key === "ArrowLeft") show(idx-1);
+    else if(e.key === "ArrowRight") show(idx+1);
+  });
+
+  /* ---- email previews: scale the iframe to fit its frame ---- */
+  var reducedB = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fitMail(){
+    document.querySelectorAll(".mail-frame").forEach(function(fr){
+      var f = fr.querySelector("iframe");
+      if(!f) return;
+      var s = fr.clientWidth / 600;
+      f.style.transform = "scale(" + s + ")";
+      f.style.height = (fr.clientHeight / s) + "px";
+    });
+  }
+  fitMail();
+  window.addEventListener("load", fitMail);
+  window.addEventListener("resize", fitMail);
+
+  /* ---- email lightbox ---- */
+  var mailCards = Array.prototype.slice.call(document.querySelectorAll(".mail-card"));
+  var elb = document.getElementById("emailLightbox");
+  var elbFrame = document.getElementById("elbFrame");
+  var elbOpen = document.getElementById("elbOpen");
+  var elbLast = null;
+  function emailOpen(src){
+    elbLast = document.activeElement;
+    elbFrame.src = src;
+    elbOpen.href = src;
+    elb.classList.add("open"); elb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("elbClose").focus();
+  }
+  function emailClose(){
+    elb.classList.remove("open"); elb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    elbFrame.src = "";
+    if(elbLast) elbLast.focus();
+  }
+  mailCards.forEach(function(c){
+    c.addEventListener("click", function(){ emailOpen(c.getAttribute("data-email")); });
+    c.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); emailOpen(c.getAttribute("data-email")); }
+    });
+  });
+  document.getElementById("elbClose").addEventListener("click", emailClose);
+  elb.addEventListener("click", function(e){ if(e.target === elb) emailClose(); });
+  document.addEventListener("keydown", function(e){
+    if(elb.classList.contains("open") && e.key === "Escape") emailClose();
+  });
+})();
+</script>
+</body>
+</html>

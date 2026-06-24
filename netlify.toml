@@ -1,0 +1,9 @@
+# Netlify configuration for the Overton concept prototype.
+# Static site, no build step. The repository root is published as-is.
+[build]
+  publish = "."
+
+# Netlify serves clean URLs by default (/pitch resolves to pitch.html) and
+# directory indexes (/brand/ resolves to brand/index.html). Every internal link
+# in the suite uses an explicit .html path or a directory path, so navigation
+# works without any extra redirect rules.

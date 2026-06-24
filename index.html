@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overton Real Estate · Real estate, outside the frame · Traverse City, MI</title>
+<meta name="description" content="Overton is a media-first, technology-forward real estate brokerage in Northern Michigan. Cinema-grade listing films, pricing built on 155,585 market records, and an audience, not just a sign.">
+<meta property="og:title" content="Overton Real Estate · Real estate, outside the frame">
+<meta property="og:description" content="Northern Michigan's media-first brokerage. The window has moved.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='18' height='18' rx='5' fill='none' stroke='%23EDEFF2' stroke-width='2.4'/%3E%3Ccircle cx='27' cy='8' r='4' fill='%2357E6C5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OVERTON REAL ESTATE · design tokens
+   ============================================================ */
+:root{
+  --ink:        #0A0C10;
+  --ink-2:      #0E1116;
+  --ink-3:      #12161D;
+  --bone:       #F4F2EC;
+  --bone-2:     #ECE9E0;
+  --surface:    #FFFFFF;
+  --text-dark:  #EDEFF2;   /* text on dark */
+  --muted-dark: #9AA3AE;   /* muted on dark */
+  --text-light: #14171C;   /* text on light */
+  --muted-light:#5D6470;   /* muted on light */
+  --accent:     #57E6C5;   /* lake glass */
+  --accent-soft:rgba(87,230,197,.14);
+  --accent-deep:#0E7E6B;   /* accent for light bg */
+  --sky:        #4AA8E8;
+  --border-d:   rgba(255,255,255,.09);
+  --border-l:   rgba(20,23,28,.08);
+  --grad-dusk:  linear-gradient(105deg,#6EE7D7 0%,#4AA8E8 60%,#7B8CF0 100%);
+  --radius:     24px;
+  --radius-lg:  clamp(22px,4vw,44px);
+  --ease:       cubic-bezier(.22,.8,.3,1);
+  --font-display:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:  'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-serif: 'Instrument Serif',Georgia,serif;
+  --font-mono:  'JetBrains Mono','SF Mono',monospace;
+  --container:  min(1200px,92vw);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html:focus-within{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--text-dark);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+section{scroll-margin-top:90px}
+
+.container{width:var(--container);margin-inline:auto}
+
+/* ---- film grain (global, very low) ---- */
+.grain{
+  position:fixed;inset:-50%;width:200%;height:200%;
+  pointer-events:none;z-index:2000;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)} 10%{transform:translate(-2%,-3%)}
+  20%{transform:translate(-4%,2%)} 30%{transform:translate(3%,-4%)}
+  40%{transform:translate(-3%,4%)} 50%{transform:translate(4%,2%)}
+  60%{transform:translate(2%,-2%)} 70%{transform:translate(-4%,-3%)}
+  80%{transform:translate(3%,3%)}  90%{transform:translate(-2%,2%)}
+}
+
+/* ============================================================
+   TYPE
+   ============================================================ */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.76rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);
+  display:flex;align-items:center;gap:.9em;
+}
+.eyebrow::before{content:"";width:2.2em;height:1px;background:currentColor;opacity:.6}
+.on-light .eyebrow{color:var(--accent-deep)}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:650;letter-spacing:-.03em}
+.h-section{
+  font-size:clamp(2.3rem,4.6vw,3.7rem);
+  line-height:1.04;letter-spacing:-.035em;
+  margin:1.1rem 0 1.2rem;
+  text-wrap:balance;
+}
+.h-sub{
+  font-size:clamp(1.05rem,1.4vw,1.2rem);
+  color:var(--muted-dark);max-width:36em;line-height:1.7;
+}
+.on-light .h-sub{color:var(--muted-light)}
+.serif-acc{
+  font-family:var(--font-serif);font-style:italic;font-weight:400;
+  letter-spacing:-.01em;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  min-height:48px;padding:.8em 1.7em;
+  border-radius:999px;font-family:var(--font-display);
+  font-weight:600;font-size:1rem;letter-spacing:-.01em;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s;
+  cursor:pointer;will-change:transform;
+}
+.btn svg{width:1.05em;height:1.05em;flex:none}
+.btn-primary{
+  background:var(--accent);color:var(--ink);
+  box-shadow:0 6px 26px rgba(87,230,197,.28);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(87,230,197,.42)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-ghost{
+  border:1px solid var(--border-d);color:var(--text-dark);
+  background:rgba(255,255,255,.03);
+}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.on-light .btn-ghost{border-color:rgba(20,23,28,.18);color:var(--text-light);background:transparent}
+.on-light .btn-ghost:hover{border-color:rgba(20,23,28,.4);background:rgba(20,23,28,.04)}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto;z-index:1000;
+  transition:background .35s var(--ease),border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(9,11,15,.62);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom-color:var(--border-d);
+}
+.nav-progress{
+  position:absolute;left:0;bottom:-1px;height:1.5px;width:0;
+  background:var(--grad-dusk);transition:width .1s linear;
+}
+.nav-inner{
+  width:var(--container);margin-inline:auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.95rem 0;
+}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:-.02em}
+.brand .mark{width:30px;height:30px}
+.brand .mark .dot{transition:transform .5s var(--ease)}
+.brand:hover .mark .dot{transform:translate(2.5px,-2.5px)}
+.nav-links{display:flex;gap:2.1rem;list-style:none;align-items:center}
+.nav-links a{
+  font-size:.92rem;font-weight:500;color:var(--muted-dark);
+  transition:color .2s;padding:.55rem 0;position:relative;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:.25rem;height:1.5px;width:0;
+  background:var(--accent);transition:width .25s var(--ease);
+}
+.nav-links a:hover{color:var(--text-dark)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.nav .btn{min-height:42px;padding:.55em 1.35em;font-size:.92rem}
+
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;align-items:center;justify-content:center}
+.menu-btn svg{width:24px;height:24px}
+.mobile-menu{
+  position:fixed;inset:0;z-index:990;display:flex;flex-direction:column;
+  justify-content:center;gap:.4rem;padding:0 8vw;
+  background:rgba(8,10,13,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{
+  font-family:var(--font-display);font-size:clamp(2rem,8vw,3rem);
+  font-weight:650;letter-spacing:-.03em;padding:.35em 0;color:var(--text-dark);
+  border-bottom:1px solid var(--border-d);
+}
+.mobile-menu a:last-of-type{border-bottom:none}
+.mobile-menu .btn{margin-top:2rem;justify-content:center}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;padding:clamp(7rem,14vh,10rem) 0 7rem;
+  isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-bg::before{ /* deep base gradient */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 80% -10%,#101826 0%,transparent 60%),
+    radial-gradient(100% 80% at 10% 110%,#0B1512 0%,transparent 55%),
+    linear-gradient(180deg,#0B0E14 0%,var(--ink) 70%);
+}
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;will-change:transform}
+.aurora-a{width:46vw;height:46vw;min-width:420px;min-height:420px;top:-14%;right:-8%;
+  background:radial-gradient(circle at 40% 40%,rgba(74,168,232,.5),rgba(123,140,240,.18) 55%,transparent 75%);
+  animation:drift-a 26s ease-in-out infinite alternate}
+.aurora-b{width:40vw;height:40vw;min-width:360px;min-height:360px;bottom:-18%;left:-10%;
+  background:radial-gradient(circle at 60% 60%,rgba(87,230,197,.4),rgba(87,230,197,.1) 55%,transparent 75%);
+  animation:drift-b 32s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate(0,0) scale(1)}to{transform:translate(-9%,12%) scale(1.12)}}
+@keyframes drift-b{from{transform:translate(0,0) scale(1)}to{transform:translate(10%,-9%) scale(1.08)}}
+.contours{position:absolute;inset:0;opacity:.5}
+.contours path{fill:none;stroke:rgba(255,255,255,.05);stroke-width:1}
+.contours path:nth-child(3n){stroke:rgba(87,230,197,.07)}
+
+.hero-inner{width:var(--container);margin-inline:auto}
+.hero-eyebrow{margin-bottom:2.2rem}
+.hero-title{
+  position:relative; /* anchor for the flying dot */
+  font-size:clamp(3.3rem,9.2vw,8rem);
+  line-height:.99;letter-spacing:-.045em;font-weight:650;
+  max-width:11em;
+}
+.hero-title .word-window{
+  position:relative;display:inline-block;padding:.01em .14em;margin:0 -.02em;
+}
+.hero-title .word-window::before{ /* the window frame */
+  content:"";position:absolute;inset:.02em -.02em -.04em;
+  border:1.5px solid rgba(87,230,197,.55);border-radius:.16em;
+  transition:border-color 1s var(--ease),opacity 1s;
+}
+.hero-title .word-window.left::before{border-color:rgba(255,255,255,.14)}
+.hero-title .moved{
+  background:var(--grad-dusk);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-right:.05em;
+}
+.dot-period{
+  display:inline-block;width:.13em;height:.13em;border-radius:50%;
+  background:var(--accent);margin-left:.06em;
+  box-shadow:0 0 24px rgba(87,230,197,.8);
+  transform:translateY(-.04em);
+}
+.dot-period.pending{opacity:0}
+.dot-flyer{
+  position:absolute;left:0;top:0;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 24px rgba(87,230,197,.8);
+  pointer-events:none;z-index:5;opacity:0;
+  margin-left:-.5px; /* visually center on computed coords */
+}
+.hero-sub{
+  margin-top:2.4rem;font-size:clamp(1.08rem,1.5vw,1.3rem);
+  color:var(--muted-dark);max-width:34em;line-height:1.7;
+}
+.hero-sub strong{color:var(--text-dark);font-weight:600}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.6rem;flex-wrap:wrap}
+.scroll-cue{
+  position:absolute;bottom:5.4rem;right:max(4vw,calc((100vw - 1200px)/2));
+  display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.25em;
+  color:var(--muted-dark);writing-mode:vertical-rl;
+}
+.scroll-cue::after{
+  content:"";width:1px;height:54px;
+  background:linear-gradient(var(--accent),transparent);
+  animation:cue 2.2s var(--ease) infinite;
+}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- ticker ---- */
+.ticker{
+  position:absolute;left:0;right:0;bottom:calc(var(--radius-lg) + 10px);
+  border-top:1px solid var(--border-d);
+  padding:.95rem 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  background:rgba(10,12,16,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.ticker-track{display:flex;width:max-content;animation:ticker 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-set{display:flex;flex:none}
+.ticker-set span{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;
+  color:var(--muted-dark);text-transform:uppercase;
+  padding:0 1.6rem;white-space:nowrap;display:flex;align-items:center;gap:1.6rem;
+}
+.ticker-set span::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.7;flex:none}
+.ticker-set b{color:var(--text-dark);font-weight:500}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   SHEET SECTIONS (rounded overlap)
+   ============================================================ */
+.sheet{
+  position:relative;z-index:1;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  margin-top:calc(var(--radius-lg) * -1);
+  padding:clamp(5.5rem,10vw,9rem) 0 clamp(6.5rem,11vw,10rem);
+}
+.on-light{background:var(--bone);color:var(--text-light)}
+.on-dark{background:var(--ink);color:var(--text-dark)}
+.on-dark.elevated{background:var(--ink-2)}
+
+/* ============================================================
+   MANIFESTO
+   ============================================================ */
+.manifesto .lede{
+  font-family:var(--font-display);
+  font-size:clamp(1.85rem,3.6vw,3.1rem);
+  line-height:1.16;letter-spacing:-.03em;font-weight:600;
+  max-width:21em;margin-top:1.4rem;
+  text-wrap:balance;
+}
+.manifesto .lede .serif-acc{font-size:1.04em}
+.manifesto-grid{
+  display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2.5rem,6vw,6rem);
+  margin-top:clamp(3rem,6vw,5rem);align-items:start;
+}
+.manifesto-copy p{color:var(--muted-light);margin-bottom:1.2em;max-width:34em}
+.manifesto-copy p b{color:var(--text-light);font-weight:600}
+.defn{
+  border-left:2px solid var(--accent-deep);
+  padding:.2rem 0 .2rem 1.4rem;margin-bottom:2rem;
+}
+.defn .term{font-family:var(--font-display);font-weight:650;font-size:1.15rem;letter-spacing:-.01em}
+.defn .term i{font-family:var(--font-serif);font-weight:400;color:var(--muted-light);font-size:.95em;margin-left:.35em}
+.defn .meaning{color:var(--muted-light);font-size:.98rem;margin-top:.2rem}
+
+/* spectrum diagram */
+.diagram-card{
+  background:var(--surface);border:1px solid var(--border-l);
+  border-radius:var(--radius);padding:2rem 1.8rem 1.6rem;
+  box-shadow:0 18px 50px -20px rgba(20,23,28,.14);
+  position:sticky;top:110px;
+}
+.diagram-card .cap{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted-light);margin-bottom:1.4rem;
+  display:flex;justify-content:space-between;
+}
+.diagram{width:100%;height:auto;overflow:visible}
+.diagram .axis{stroke:rgba(20,23,28,.16);stroke-width:1.5}
+.diagram .tick{stroke:rgba(20,23,28,.12);stroke-width:1}
+.diagram .win-band{fill:rgba(20,23,28,.045)}
+.diagram .bracket{stroke:rgba(20,23,28,.5);stroke-width:2;fill:none}
+.diagram .lbl{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;fill:#5D6470;text-transform:uppercase}
+.diagram .lbl-us{fill:var(--accent-deep);font-weight:500}
+.diagram .trail{stroke:var(--accent-deep);stroke-width:1.5;stroke-dasharray:4 5;opacity:0;transition:opacity .6s 1s}
+.diagram .o-dot{fill:var(--accent-deep);transition:transform 1.6s var(--ease) .35s}
+.diagram .o-ring{fill:none;stroke:var(--accent-deep);opacity:.35;transition:transform 1.6s var(--ease) .35s}
+.diagram.played .o-dot,.diagram.played .o-ring{transform:translateX(252px)}
+.diagram.played .trail{opacity:.7}
+
+/* ============================================================
+   FILMS
+   ============================================================ */
+.films-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.film-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.film-tags span{
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.5em 1.1em;border:1px solid var(--border-d);border-radius:999px;color:var(--muted-dark);
+}
+.film-rail{
+  display:flex;gap:1.4rem;margin-top:3.2rem;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:.5rem max(4vw,calc((100vw - 1200px)/2)) 2rem;
+  margin-inline:calc(max(4vw,(100vw - 1200px)/2) * -1);
+  scroll-padding-inline:max(4vw,calc((100vw - 1200px)/2));
+  scrollbar-width:none;
+}
+.film-rail::-webkit-scrollbar{display:none}
+.film-card{
+  flex:0 0 clamp(280px,32vw,400px);scroll-snap-align:start;
+  cursor:pointer;border-radius:20px;
+  transition:transform .35s var(--ease);
+}
+.film-card:hover{transform:translateY(-6px)}
+.poster{
+  position:relative;aspect-ratio:16/10.5;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border-d);
+  box-shadow:0 24px 60px -24px rgba(0,0,0,.7);
+}
+.poster::after{ /* legibility scrim */
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 35%,transparent 52%,rgba(0,0,0,.62) 100%);
+}
+.poster .studio{
+  position:absolute;top:1rem;left:1.1rem;z-index:2;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.26em;color:rgba(255,255,255,.85);
+}
+.poster .badge-4k{
+  position:absolute;top:.85rem;right:1rem;z-index:2;
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;
+  border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:.25em .55em;color:#fff;
+}
+.poster .play{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:2;
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:grid;place-items:center;
+  transition:transform .3s var(--ease),background .3s;
+}
+.poster .play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.film-card:hover .play{transform:scale(1.12);background:rgba(255,255,255,.22)}
+.poster .p-title{
+  position:absolute;left:1.2rem;right:1.2rem;bottom:1.05rem;z-index:2;
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+}
+.poster .p-title em{
+  font-family:var(--font-serif);font-style:italic;font-size:1.45rem;color:#fff;letter-spacing:0;
+}
+.poster .p-title time{font-family:var(--font-mono);font-size:.68rem;color:rgba(255,255,255,.85);letter-spacing:.1em}
+.film-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1rem .35rem 0}
+.film-meta .loc{font-size:.86rem;color:var(--muted-dark)}
+.film-meta .price{font-family:var(--font-display);font-weight:650;font-size:1.02rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* posters · Northern Michigan, in gradients */
+.poster-dusk{background:
+  radial-gradient(70% 48% at 72% 30%,rgba(255,196,140,.55),transparent 60%),
+  repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.045) 7px 8px),
+  linear-gradient(168deg,#1A2440 0%,#3A4E7C 42%,#B07A62 74%,#E5AC85 100%)}
+.poster-orchard{background:
+  radial-gradient(60% 50% at 24% 22%,rgba(214,255,183,.3),transparent 65%),
+  linear-gradient(162deg,#15251B 0%,#2C5237 52%,#7FAD64 100%)}
+.poster-torch{background:
+  radial-gradient(80% 60% at 50% 110%,rgba(155,232,216,.6),transparent 70%),
+  linear-gradient(170deg,#062A33 0%,#0B5E66 46%,#2FC1C4 82%,#9BE8D8 100%)}
+.poster-forest{background:
+  radial-gradient(55% 45% at 78% 18%,rgba(255,229,170,.22),transparent 60%),
+  linear-gradient(160deg,#10160F 0%,#243524 58%,#4A6741 100%)}
+.poster-winter{background:
+  radial-gradient(50% 40% at 30% 80%,rgba(255,193,120,.35),transparent 60%),
+  linear-gradient(168deg,#222A38 0%,#46536B 52%,#C2CEE0 100%)}
+
+/* ============================================================
+   BENTO
+   ============================================================ */
+.bento{
+  display:grid;gap:1.1rem;margin-top:3.4rem;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:minmax(168px,auto);
+}
+.tile{
+  background:var(--surface);border:1px solid var(--border-l);
+  border-radius:var(--radius);padding:1.8rem;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  box-shadow:0 4px 18px -8px rgba(20,23,28,.08);
+}
+.tile:hover{transform:translateY(-4px);box-shadow:0 22px 50px -18px rgba(20,23,28,.18)}
+.tile h3{font-size:1.22rem;letter-spacing:-.02em;font-weight:650}
+.tile p{font-size:.92rem;color:var(--muted-light);line-height:1.6;max-width:32em}
+.tile .t-icon{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:var(--accent-soft);color:var(--accent-deep);
+  display:grid;place-items:center;margin-bottom:auto;
+}
+.tile .t-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile-hero{grid-column:span 2;grid-row:span 2;background:var(--ink);color:var(--text-dark);border-color:rgba(255,255,255,.06)}
+.tile-hero p{color:var(--muted-dark)}
+.tile-hero .t-icon{background:rgba(87,230,197,.12);color:var(--accent)}
+.tile-hero h3{font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.tile-hero .viewfinder{
+  position:absolute;inset:1.6rem 1.6rem 42%;border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  pointer-events:none;
+}
+.tile-hero .viewfinder::before,.tile-hero .viewfinder::after{
+  content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);opacity:.9;
+}
+.tile-hero .viewfinder::before{top:-2px;left:-2px;border-right:none;border-bottom:none;border-radius:14px 0 0 0}
+.tile-hero .viewfinder::after{bottom:-2px;right:-2px;border-left:none;border-top:none;border-radius:0 0 14px 0}
+.tile-hero .rec{
+  position:absolute;top:2.6rem;right:2.7rem;display:flex;align-items:center;gap:.5em;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.2em;color:var(--muted-dark);
+}
+.tile-hero .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF5A5A;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.tile-wide{grid-column:span 2}
+.tile .mini-spark{position:absolute;top:1.5rem;right:1.5rem;width:96px;height:34px;opacity:.9}
+.mini-spark polyline{fill:none;stroke:var(--accent-deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============================================================
+   DATA
+   ============================================================ */
+.data-head{max-width:46em}
+.county-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:3.2rem;
+}
+.county-card{
+  background:var(--ink-3);border:1px solid var(--border-d);border-radius:20px;
+  padding:1.6rem 1.5rem 1.4rem;
+  transition:transform .3s var(--ease),border-color .3s;
+}
+.county-card:hover{transform:translateY(-4px);border-color:rgba(87,230,197,.35)}
+.county-card .c-name{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted-dark);display:flex;justify-content:space-between;align-items:center;
+}
+.county-card .c-name i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.85}
+.county-card .c-val{
+  font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(1.9rem,3vw,2.5rem);margin-top:.8rem;font-variant-numeric:tabular-nums;
+}
+.county-card .c-sub{font-size:.8rem;color:var(--muted-dark);margin-top:.2rem}
+
+.macro-row{
+  display:flex;gap:clamp(1.5rem,4vw,3.5rem);flex-wrap:wrap;
+  margin-top:2.6rem;padding:1.9rem 0;border-top:1px solid var(--border-d);border-bottom:1px solid var(--border-d);
+}
+.macro{min-width:140px}
+.macro .m-val{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,2.4vw,2.1rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.macro .m-val small{font-size:.6em;font-weight:600;color:var(--accent)}
+.macro .m-lbl{font-size:.8rem;color:var(--muted-dark);margin-top:.15rem}
+
+.chart-wrap{margin-top:3.4rem;position:relative}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem}
+.chart-head .c-t{font-family:var(--font-display);font-weight:650;font-size:1.15rem;letter-spacing:-.01em}
+.pill{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;
+  background:var(--accent-soft);color:var(--accent);
+  border:1px solid rgba(87,230,197,.3);border-radius:999px;padding:.35em .9em;
+}
+#spark-main{width:100%;height:auto;overflow:visible}
+#spark-main .grid-line{stroke:rgba(255,255,255,.06);stroke-width:1}
+#spark-main .axis-lbl{font-family:var(--font-mono);font-size:11px;fill:var(--muted-dark);letter-spacing:.08em}
+#spark-main .val-lbl{font-family:var(--font-mono);font-size:11.5px;fill:var(--text-dark);letter-spacing:.04em}
+#spark-main .area{fill:url(#areaGrad);opacity:0;transition:opacity 1s .9s}
+#spark-main .line{fill:none;stroke:url(#lineGrad);stroke-width:2.5;stroke-linecap:round}
+#spark-main .end-dot{fill:var(--accent)}
+#spark-main.played .area{opacity:1}
+.src-note{
+  margin-top:1.8rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;
+  color:var(--muted-dark);display:flex;align-items:center;gap:.8em;
+}
+.src-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(87,230,197,.9);animation:blink 2.4s steps(2) infinite}
+
+/* ============================================================
+   SPLIT CTA
+   ============================================================ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.cta-panel{
+  border-radius:28px;padding:clamp(2.4rem,4vw,3.6rem);
+  display:flex;flex-direction:column;gap:1.1rem;min-height:380px;justify-content:flex-end;
+  position:relative;overflow:hidden;
+  transition:transform .35s var(--ease);
+}
+.cta-panel:hover{transform:translateY(-5px)}
+.cta-panel .eyebrow{margin-bottom:auto}
+.cta-panel h3{font-size:clamp(1.7rem,2.8vw,2.4rem);letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.cta-panel p{font-size:.98rem;max-width:30em}
+.cta-panel .btn{align-self:flex-start;margin-top:.6rem}
+.cta-sellers{background:linear-gradient(160deg,#FFFFFF 0%,var(--bone-2) 100%);color:var(--text-light);border:1px solid var(--border-l)}
+.cta-sellers p{color:var(--muted-light)}
+.cta-sellers .eyebrow{color:var(--accent-deep)}
+.cta-agents{background:linear-gradient(150deg,#0D1219 0%,#0A0F0E 100%);color:var(--text-dark);border:1px solid rgba(87,230,197,.22)}
+.cta-agents p{color:var(--muted-dark)}
+.cta-agents::before{
+  content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;top:-35%;right:-20%;
+  background:radial-gradient(circle,rgba(87,230,197,.22),transparent 70%);filter:blur(30px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:#07090C;padding:clamp(4.5rem,8vw,7rem) 0 2.6rem;position:relative;z-index:1;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;margin-top:calc(var(--radius-lg) * -1)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem}
+.foot-brand .mark{width:44px;height:44px;margin-bottom:1.3rem}
+.foot-brand .mark .dot{transition:transform .5s var(--ease)}
+.foot-brand:hover .mark .dot{transform:translate(3px,-3px)}
+.foot-tag{font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--muted-dark)}
+.foot-col h4{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted-dark);margin-bottom:1.2rem;font-weight:500;
+}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.foot-col a{color:var(--text-dark);font-size:.94rem;opacity:.85;transition:opacity .2s,color .2s;display:inline-block;padding:.15rem 0}
+.foot-col a:hover{opacity:1;color:var(--accent)}
+.foot-word{
+  font-family:var(--font-display);font-weight:750;letter-spacing:-.045em;
+  font-size:clamp(4.2rem,13vw,11.5rem);line-height:.9;margin-top:clamp(3rem,6vw,5rem);
+  background:linear-gradient(180deg,rgba(237,239,242,.16),rgba(237,239,242,.03));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  user-select:none;text-align:center;
+}
+.foot-word i{font-style:normal;color:var(--accent);opacity:.85;-webkit-text-fill-color:var(--accent)}
+.foot-bottom{
+  margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--border-d);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.78rem;color:var(--muted-dark);align-items:center;
+}
+.foot-bottom .eho{display:flex;align-items:center;gap:.6em}
+.foot-bottom .eho svg{width:15px;height:15px;opacity:.7}
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .tile-hero{grid-column:span 2}
+  .county-grid{grid-template-columns:repeat(2,1fr)}
+  .manifesto-grid{grid-template-columns:1fr}
+  .diagram-card{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav-links,.nav .btn-ghost{display:none}
+  .menu-btn{display:inline-flex}
+  .split{grid-template-columns:1fr}
+  .scroll-cue{display:none}
+  .hero{padding-bottom:8.5rem}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr}
+  .tile-hero,.tile-wide{grid-column:span 1}
+  .county-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .nav .btn-primary{display:none}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{animation:none;flex-wrap:wrap}
+  .grain{animation:none}
+  .diagram .o-dot,.diagram .o-ring{transform:translateX(252px)}
+  .diagram .trail{opacity:.7}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Overton Real Estate, home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle class="dot" cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/>
+      </svg>
+      Overton
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="search.html">Search</a></li>
+        <li><a href="#work">The Work</a></li>
+        <li><a href="#why">Why Overton</a></li>
+        <li><a href="#market">The Market</a></li>
+        <li><a href="#agents">For Agents</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="search.html">Search homes</a>
+      <a class="btn btn-primary" href="#contact">Talk to us</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="search.html">Search</a>
+  <a href="#work">The Work</a>
+  <a href="#why">Why Overton</a>
+  <a href="#market">The Market</a>
+  <a href="#agents">For Agents</a>
+  <a class="btn btn-primary" href="#contact">Talk to us</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Overton Real Estate">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <svg class="contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M-50,690 C200,640 380,720 620,670 S1050,580 1490,640"/>
+      <path d="M-50,730 C220,680 400,760 640,710 S1070,620 1490,680"/>
+      <path d="M-50,770 C240,725 420,800 660,750 S1090,665 1490,720"/>
+      <path d="M-50,810 C260,770 440,840 680,790 S1110,710 1490,760"/>
+      <path d="M-50,850 C280,815 460,880 700,830 S1130,755 1490,800"/>
+      <path d="M-50,200 C300,260 520,140 780,190 S1180,280 1490,210"/>
+      <path d="M-50,160 C320,215 540,100 800,150 S1200,240 1490,170"/>
+      <path d="M-50,120 C340,170 560,60 820,110 S1220,200 1490,130"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <p class="eyebrow hero-eyebrow">Northern Michigan&rsquo;s media-first brokerage</p>
+    <h1 class="hero-title" id="heroTitle">
+      The <span class="word-window" id="windowWord">window</span><br>
+      has <span class="moved">moved</span><span class="dot-period" id="dotPeriod" aria-hidden="true"></span><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">.</span>
+    </h1>
+    <p class="hero-sub">
+      The industry has a comfortable idea of what a real estate agent does.
+      <strong>We&rsquo;re not in it.</strong> Overton is a technology-forward, media-first
+      brokerage built in Traverse City: cinema instead of slideshows, models instead
+      of hunches, an audience instead of a yard sign.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#work">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        Watch the work
+      </a>
+      <a class="btn btn-ghost" href="#market">See the market</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">Scroll</div>
+
+  <div class="ticker" role="marquee" aria-label="Live market snapshot, trailing 12 months across four counties">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span>Grand Traverse median <b>$417,000</b></span>
+        <span>Leelanau <b>$643,950</b></span>
+        <span>Antrim <b>$371,250</b></span>
+        <span>Benzie <b>$415,000</b></span>
+        <span><b>2,459</b> homes sold &middot; T12</span>
+        <span><b>$1.42B</b> closed volume</span>
+        <span><b>567</b> waterfront sales</span>
+        <span>median <b>56 days</b> on market</span>
+      </div>
+      <div class="ticker-set" aria-hidden="true">
+        <span>Grand Traverse median <b>$417,000</b></span>
+        <span>Leelanau <b>$643,950</b></span>
+        <span>Antrim <b>$371,250</b></span>
+        <span>Benzie <b>$415,000</b></span>
+        <span><b>2,459</b> homes sold &middot; T12</span>
+        <span><b>$1.42B</b> closed volume</span>
+        <span><b>567</b> waterfront sales</span>
+        <span>median <b>56 days</b> on market</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="sheet on-light manifesto" id="why">
+  <div class="container">
+    <p class="eyebrow reveal">Why &ldquo;Overton&rdquo;</p>
+    <h2 class="lede reveal" style="transition-delay:.08s">
+      Every industry has a window of acceptable ideas.
+      Real estate&rsquo;s hasn&rsquo;t moved since <span class="serif-acc">the yard sign.</span>
+    </h2>
+
+    <div class="manifesto-grid">
+      <div class="manifesto-copy reveal" style="transition-delay:.15s">
+        <div class="defn">
+          <p class="term">Overton window <i>(n.)</i></p>
+          <p class="meaning">The range of ideas the mainstream is willing to accept. Things inside it feel normal. Things outside it feel impossible, until someone does them.</p>
+        </div>
+        <p>
+          Most brokerages compete inside the frame: the same photos, the same open house,
+          the same &ldquo;just listed&rdquo; post into the void. The competition is crowded
+          because it&rsquo;s comfortable.
+        </p>
+        <p>
+          <b>Overton was built one step outside it.</b> Cinema-grade film on every listing.
+          Pricing read from two decades of market records, not a gut feeling. Distribution
+          to an audience we own, not an MLS feed and a prayer.
+        </p>
+        <p>
+          Not louder. <b>Further.</b> And here&rsquo;s the thing about the window:
+          work outside it long enough and it moves. That&rsquo;s the job.
+        </p>
+      </div>
+
+      <div class="diagram-card reveal" style="transition-delay:.22s">
+        <p class="cap"><span>The market for ideas</span><span>fig. 01</span></p>
+        <svg class="diagram" id="windowDiagram" viewBox="0 0 560 150" role="img" aria-label="Diagram of a spectrum. A bracketed region in the middle is labeled 'the way it's always been done.' A dot sits outside the bracket to the right, labeled 'where we work.'">
+          <line class="axis" x1="20" y1="68" x2="540" y2="68"/>
+          <g class="tick">
+            <line x1="80" y1="63" x2="80" y2="73"/><line x1="140" y1="63" x2="140" y2="73"/>
+            <line x1="200" y1="63" x2="200" y2="73"/><line x1="260" y1="63" x2="260" y2="73"/>
+            <line x1="320" y1="63" x2="320" y2="73"/><line x1="380" y1="63" x2="380" y2="73"/>
+            <line x1="440" y1="63" x2="440" y2="73"/><line x1="500" y1="63" x2="500" y2="73"/>
+          </g>
+          <rect class="win-band" x="150" y="40" width="180" height="56" rx="8"/>
+          <path class="bracket" d="M158,36 h-8 v64 h8"/>
+          <path class="bracket" d="M322,36 h8 v64 h-8"/>
+          <text class="lbl" x="240" y="124" text-anchor="middle">the way it&rsquo;s always been done</text>
+          <line class="trail" x1="240" y1="68" x2="478" y2="68"/>
+          <g>
+            <circle class="o-ring" cx="240" cy="68" r="13" stroke-width="1.5"/>
+            <circle class="o-dot" cx="240" cy="68" r="6.5"/>
+          </g>
+          <text class="lbl lbl-us" x="492" y="34" text-anchor="middle">where we work</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILMS ============ -->
+<section class="sheet on-dark" id="work">
+  <div class="container">
+    <div class="films-head">
+      <div>
+        <p class="eyebrow reveal">The work</p>
+        <h2 class="h-section reveal" style="transition-delay:.08s">Listings, shot like <span class="serif-acc">films.</span></h2>
+        <p class="h-sub reveal" style="transition-delay:.14s">
+          Buyers don&rsquo;t scroll the MLS for fun. They watch. So every Overton listing
+          gets a cinematic release: a film, a story, and a distribution plan. No price minimums.
+          No &ldquo;media package upgrades.&rdquo; It&rsquo;s just how we sell a house.
+        </p>
+      </div>
+    </div>
+    <div class="film-tags reveal" style="transition-delay:.18s" aria-label="Film formats">
+      <span>Listing films</span><span>Neighborhood documentaries</span><span>Market shorts</span><span>Aerial &amp; drone</span>
+    </div>
+
+    <div class="film-rail reveal" style="transition-delay:.2s" role="list" aria-label="Featured listing films">
+      <article class="film-card" role="listitem" tabindex="0">
+        <div class="poster poster-dusk">
+          <span class="studio">OVERTON&nbsp;FILMS</span><span class="badge-4k">4K</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="p-title"><em>The Light on Old Mission</em><time>3:42</time></div>
+        </div>
+        <div class="film-meta"><span class="loc">Old Mission Peninsula &middot; 4 bd &middot; 3 ba</span><span class="price">$1.24M</span></div>
+      </article>
+
+      <article class="film-card" role="listitem" tabindex="0">
+        <div class="poster poster-torch">
+          <span class="studio">OVERTON&nbsp;FILMS</span><span class="badge-4k">4K</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="p-title"><em>The Boathouse, Torch Lake</em><time>4:15</time></div>
+        </div>
+        <div class="film-meta"><span class="loc">Torch Lake &middot; 5 bd &middot; 4 ba &middot; 110&prime; frontage</span><span class="price">$2.1M</span></div>
+      </article>
+
+      <article class="film-card" role="listitem" tabindex="0">
+        <div class="poster poster-orchard">
+          <span class="studio">OVERTON&nbsp;FILMS</span><span class="badge-4k">4K</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="p-title"><em>Forty Acres, Leelanau</em><time>2:58</time></div>
+        </div>
+        <div class="film-meta"><span class="loc">Leelanau County &middot; farmhouse + orchard</span><span class="price">$895K</span></div>
+      </article>
+
+      <article class="film-card" role="listitem" tabindex="0">
+        <div class="poster poster-winter">
+          <span class="studio">OVERTON&nbsp;FILMS</span><span class="badge-4k">4K</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="p-title"><em>Winter on Sixth Street</em><time>3:05</time></div>
+        </div>
+        <div class="film-meta"><span class="loc">Central Neighborhood, Traverse City</span><span class="price">$642K</span></div>
+      </article>
+
+      <article class="film-card" role="listitem" tabindex="0">
+        <div class="poster poster-forest">
+          <span class="studio">OVERTON&nbsp;FILMS</span><span class="badge-4k">4K</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <div class="p-title"><em>A Cabin North of Honor</em><time>2:21</time></div>
+        </div>
+        <div class="film-meta"><span class="loc">Benzie County &middot; 12 wooded acres</span><span class="price">$419K</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENTO ============ -->
+<section class="sheet on-light" id="standard">
+  <div class="container">
+    <p class="eyebrow reveal">Outside the window</p>
+    <h2 class="h-section reveal" style="transition-delay:.08s">Standard here.<br>Unheard of <span class="serif-acc">elsewhere.</span></h2>
+
+    <div class="bento">
+      <div class="tile tile-hero reveal">
+        <div class="viewfinder" aria-hidden="true"></div>
+        <span class="rec" aria-hidden="true">REC&nbsp;&middot;&nbsp;00:03:42</span>
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h9A2.5 2.5 0 0 1 17 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 3 16.5z"/><path d="M17 10l4-2.5v9L17 14"/></svg></span>
+        <h3>A film crew on every listing.</h3>
+        <p>4K cinema, licensed aerial, story-driven edits, and a premiere date for every home we represent, not just the trophies. The $300K cottage gets the same lens as the $3M shoreline.</p>
+      </div>
+
+      <div class="tile reveal" style="transition-delay:.06s">
+        <svg class="mini-spark" viewBox="0 0 96 34" aria-hidden="true"><polyline points="2,30 11,28 21,24 30,24 40,21 49,17 59,11 68,8 78,5 87,3 94,3"/></svg>
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 2 6-8"/></svg></span>
+        <h3>Priced by evidence.</h3>
+        <p>Our pricing models read 155,585 records of this market (two decades deep) before any agent says a number out loud.</p>
+      </div>
+
+      <div class="tile reveal" style="transition-delay:.12s">
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <h3>72-hour media.</h3>
+        <p>Shot, cut, color-graded, and live within 72 hours of signing. Speed is a courtesy. It&rsquo;s also a strategy.</p>
+      </div>
+
+      <div class="tile reveal" style="transition-delay:.18s">
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M8.5 15.5a5 5 0 0 1 0-7M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M15.5 8.5a5 5 0 0 1 0 7"/><circle cx="12" cy="12" r="1.6"/></svg></span>
+        <h3>An audience, not a sign.</h3>
+        <p>Your listing premieres to a regional audience we built ourselves. It doesn&rsquo;t just post and pray.</p>
+      </div>
+
+      <div class="tile reveal" style="transition-delay:.24s">
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0"/><path d="M12 12l4-3"/><path d="M3 12h2M19 12h2M12 5V3"/></svg></span>
+        <h3>Live seller dashboards.</h3>
+        <p>Showings, watch time, saves, inquiries, offers: you see what we see, the moment we see it.</p>
+      </div>
+
+      <div class="tile tile-wide reveal" style="transition-delay:.3s">
+        <span class="t-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.7L12 15.5l-1.7-4.6L6 9.2l4.3-1.6z"/><path d="M19 14l.9 2.4L22 17.3l-2.1.9L19 20.5l-.9-2.3-2.1-.9 2.1-.9z"/></svg></span>
+        <h3>AI on staff.</h3>
+        <p>Every Overton agent works alongside models tuned to Northern Michigan: comp selection, timing, absorption, negotiation prep. The agent stays human. The homework doesn&rsquo;t have to be.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="sheet on-dark elevated" id="market">
+  <div class="container">
+    <div class="data-head">
+      <p class="eyebrow reveal">The market, measured</p>
+      <h2 class="h-section reveal" style="transition-delay:.08s">Numbers first.<br><span class="serif-acc">Narrative</span> second.</h2>
+      <p class="h-sub reveal" style="transition-delay:.14s">
+        We maintain our own database of every listing in this region: 155,585 of them,
+        back to 2005. When we tell you what your home is worth, it isn&rsquo;t a vibe. It&rsquo;s a verdict.
+      </p>
+    </div>
+
+    <div class="county-grid">
+      <div class="county-card reveal"><p class="c-name">Grand Traverse <i></i></p><p class="c-val" data-count="417000" data-prefix="$">$0</p><p class="c-sub">median sold &middot; last 12 mo</p></div>
+      <div class="county-card reveal" style="transition-delay:.07s"><p class="c-name">Leelanau <i></i></p><p class="c-val" data-count="643950" data-prefix="$">$0</p><p class="c-sub">median sold &middot; last 12 mo</p></div>
+      <div class="county-card reveal" style="transition-delay:.14s"><p class="c-name">Antrim <i></i></p><p class="c-val" data-count="371250" data-prefix="$">$0</p><p class="c-sub">median sold &middot; last 12 mo</p></div>
+      <div class="county-card reveal" style="transition-delay:.21s"><p class="c-name">Benzie <i></i></p><p class="c-val" data-count="415000" data-prefix="$">$0</p><p class="c-sub">median sold &middot; last 12 mo</p></div>
+    </div>
+
+    <div class="macro-row reveal">
+      <div class="macro"><p class="m-val" data-count="2459">0</p><p class="m-lbl">homes sold, trailing 12 mo</p></div>
+      <div class="macro"><p class="m-val"><span data-count="1.42" data-decimals="2" data-prefix="$">$0</span><small>B</small></p><p class="m-lbl">closed volume</p></div>
+      <div class="macro"><p class="m-val" data-count="56">0</p><p class="m-lbl">median days on market</p></div>
+      <div class="macro"><p class="m-val" data-count="567">0</p><p class="m-lbl">waterfront sales</p></div>
+      <div class="macro"><p class="m-val" data-count="88196">0</p><p class="m-lbl">properties tracked</p></div>
+    </div>
+
+    <div class="chart-wrap reveal">
+      <div class="chart-head">
+        <p class="c-t">Median sold price &middot; four counties &middot; 2015 to 2025</p>
+        <span class="pill">+129% over the decade</span>
+      </div>
+      <svg id="spark-main" viewBox="0 0 1120 300" role="img" aria-label="Line chart: median sold price across the four counties rose from $185,000 in 2015 to $424,500 in 2025.">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#4AA8E8"/><stop offset="1" stop-color="#57E6C5"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(87,230,197,.22)"/><stop offset="1" stop-color="rgba(87,230,197,0)"/>
+          </linearGradient>
+        </defs>
+        <!-- built by JS -->
+      </svg>
+      <p class="src-note">LIVE FROM OUR MARKET DATABASE &middot; 155,585 LISTINGS &middot; 88,196 PROPERTIES &middot; 2005 TO 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPLIT CTA ============ -->
+<section class="sheet on-dark" id="contact" style="background:#0B0E13">
+  <div class="container split">
+    <div class="cta-panel cta-sellers reveal">
+      <p class="eyebrow">Selling</p>
+      <h3>Your home deserves a premiere, not a post.</h3>
+      <p>Tell us about the property. We&rsquo;ll show you exactly how it gets filmed, priced, and premiered. And what the data says it&rsquo;s worth.</p>
+      <a class="btn btn-primary" href="#" onclick="return false">Get the film treatment</a>
+    </div>
+    <div class="cta-panel cta-agents reveal" id="agents" style="transition-delay:.1s">
+      <p class="eyebrow">For agents</p>
+      <h3>The middle of the window is crowded.</h3>
+      <p>If you&rsquo;re tired of doing this job the way it&rsquo;s &ldquo;always been done,&rdquo; there&rsquo;s a desk on the outside. Media team included.</p>
+      <a class="btn btn-ghost" href="#" onclick="return false">Join Overton</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="#EDEFF2" stroke-width="2.2"/>
+          <circle class="dot" cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/>
+        </svg>
+        <p class="foot-tag">Real estate, outside the frame.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="search.html">Search</a></li>
+          <li><a href="#work">The Work</a></li>
+          <li><a href="#why">Why Overton</a></li>
+          <li><a href="#market">The Market</a></li>
+          <li><a href="#agents">For Agents</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Office</h4>
+        <ul>
+          <li><a href="#" onclick="return false">Front Street, Traverse City</a></li>
+          <li><a href="mailto:hello@overton.re">hello@overton.re</a></li>
+          <li><a href="tel:+12315550199">(231) 555-0199</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#" onclick="return false">Instagram</a></li>
+          <li><a href="#" onclick="return false">YouTube</a></li>
+          <li><a href="#" onclick="return false">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-word" aria-hidden="true">Overton<i>.</i></p>
+
+    <div class="foot-bottom">
+      <span>&copy; 2026 Overton Real Estate &middot; Brokered in Michigan</span>
+      <span class="eho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 14h6M9 17h6"/></svg>
+        Equal Housing Opportunity
+      </span>
+      <span>Prototype &middot; for concept review</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- nav: glass + progress ---------- */
+  var nav = document.getElementById("nav");
+  var progress = document.getElementById("navProgress");
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 24);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var menu = document.getElementById("mobileMenu");
+  function closeMenu(){ menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); }
+  menuBtn.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeMenu(); });
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.16, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---------- counters ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var prefix = el.getAttribute("data-prefix") || "";
+    if(reduced){ el.textContent = prefix + target.toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}); return; }
+    var dur = 1400, t0 = null;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = target * eased;
+      el.textContent = prefix + val.toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); }
+    });
+  }, {threshold:.5});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  /* ---------- manifesto diagram ---------- */
+  var diagram = document.getElementById("windowDiagram");
+  if(diagram){
+    var dio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ diagram.classList.add("played"); dio.unobserve(diagram); }
+      });
+    }, {threshold:.5});
+    dio.observe(diagram);
+  }
+
+  /* ---------- main sparkline (real data) ---------- */
+  var YEARS = [2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+  var MEDIANS = [185000,201675,225000,229000,250000,275000,325000,365000,399000,420000,424500];
+  var svg = document.getElementById("spark-main");
+  if(svg){
+    var W = 1120, H = 300, padL = 14, padR = 96, padT = 36, padB = 44;
+    var min = 160000, max = 460000;
+    function x(i){ return padL + (i / (YEARS.length - 1)) * (W - padL - padR); }
+    function y(v){ return padT + (1 - (v - min) / (max - min)) * (H - padT - padB); }
+    var ns = "http://www.w3.org/2000/svg";
+    function mk(tag, attrs){
+      var el = document.createElementNS(ns, tag);
+      for(var k in attrs) el.setAttribute(k, attrs[k]);
+      svg.appendChild(el); return el;
+    }
+    // grid lines + axis labels
+    [200000,300000,400000].forEach(function(v){
+      mk("line",{class:"grid-line",x1:padL,y1:y(v),x2:W-padR+30,y2:y(v)});
+      mk("text",{class:"axis-lbl",x:W-padR+38,y:y(v)+4}).textContent = "$" + (v/1000) + "K";
+    });
+    YEARS.forEach(function(yr,i){
+      if(i % 2 === 0) mk("text",{class:"axis-lbl","text-anchor":"middle",x:x(i),y:H-14}).textContent = yr;
+    });
+    // area + line
+    var pts = MEDIANS.map(function(v,i){ return x(i) + "," + y(v); });
+    mk("path",{class:"area",d:"M" + pts.join(" L ") + " L " + x(YEARS.length-1) + "," + (H-padB) + " L " + padL + "," + (H-padB) + " Z"});
+    var line = mk("path",{class:"line",d:"M" + pts.join(" L ")});
+    // end dot + label
+    var lastX = x(YEARS.length-1), lastY = y(MEDIANS[MEDIANS.length-1]);
+    mk("circle",{class:"end-dot",cx:lastX,cy:lastY,r:5});
+    mk("circle",{cx:lastX,cy:lastY,r:11,fill:"none",stroke:"rgba(87,230,197,.4)","stroke-width":1.5});
+    var endLbl = mk("text",{class:"val-lbl",x:lastX+18,y:lastY-10}); endLbl.textContent = "$424.5K";
+    var startLbl = mk("text",{class:"val-lbl",x:x(0),y:y(MEDIANS[0])+24}); startLbl.textContent = "$185K";
+    // draw-on animation
+    var len = line.getTotalLength();
+    if(!reduced){
+      line.style.strokeDasharray = len;
+      line.style.strokeDashoffset = len;
+      var sio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            line.style.transition = "stroke-dashoffset 1.9s cubic-bezier(.4,0,.2,1)";
+            requestAnimationFrame(function(){ line.style.strokeDashoffset = "0"; });
+            svg.classList.add("played");
+            sio.unobserve(svg);
+          }
+        });
+      }, {threshold:.4});
+      sio.observe(svg);
+    } else { svg.classList.add("played"); }
+  }
+
+  /* ---------- hero: the dot leaves the window ---------- */
+  var period = document.getElementById("dotPeriod");
+  var windowWord = document.getElementById("windowWord");
+  var heroTitle = document.getElementById("heroTitle");
+  if(!reduced && period && windowWord && heroTitle && "animate" in Element.prototype){
+    period.classList.add("pending");
+    // safety: never leave the period hidden, even if rAF/fonts stall (background tab)
+    setTimeout(function(){ period.classList.remove("pending"); }, 3600);
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function(){
+      if(document.hidden){ // background tab: skip the flight, land on final state
+        period.classList.remove("pending");
+        windowWord.classList.add("left");
+        return;
+      }
+      requestAnimationFrame(function(){
+        var hb = heroTitle.getBoundingClientRect();
+        var wb = windowWord.getBoundingClientRect();
+        var pb = period.getBoundingClientRect();
+        if(pb.width === 0){ period.classList.remove("pending"); return; }
+        var flyer = document.createElement("span");
+        flyer.className = "dot-flyer";
+        flyer.style.width = pb.width + "px";
+        flyer.style.height = pb.height + "px";
+        heroTitle.appendChild(flyer);
+        var sx = wb.left + wb.width/2 - hb.left - pb.width/2;
+        var sy = wb.top + wb.height/2 - hb.top - pb.height/2;
+        var ex = pb.left - hb.left, ey = pb.top - hb.top;
+        var midX = (sx + ex) / 2;
+        var arcY = Math.min(sy, ey) - Math.max(36, Math.abs(ex - sx) * 0.14);
+        var anim = flyer.animate([
+          { transform:"translate(" + sx + "px," + sy + "px) scale(.4)", opacity:0 },
+          { transform:"translate(" + sx + "px," + sy + "px) scale(1)", opacity:1, offset:.28 },
+          { transform:"translate(" + sx + "px," + sy + "px) scale(1)", opacity:1, offset:.45 },
+          { transform:"translate(" + midX + "px," + arcY + "px) scale(1.15)", opacity:1, offset:.72 },
+          { transform:"translate(" + ex + "px," + ey + "px) scale(1)", opacity:1 }
+        ], { duration:2100, delay:700, easing:"cubic-bezier(.5,.05,.2,1)", fill:"forwards" });
+        anim.onfinish = function(){
+          period.classList.remove("pending");
+          flyer.remove();
+          windowWord.classList.add("left");
+        };
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

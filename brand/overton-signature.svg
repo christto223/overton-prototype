@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64" role="img" aria-label="Overton.">
+  <title>Overton signature — wordmark with the dot as its period</title>
+  <!-- The signature: the wordmark and the mark's dot become one. The period IS the
+       brand dot. Live text in Inter Tight 700; outline for print/handoff. -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&amp;display=swap');
+      .wm{font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:700;}
+    </style>
+  </defs>
+  <text class="wm" x="6" y="47" font-size="46" letter-spacing="-2" fill="#EDEFF2">Overton<tspan fill="#57E6C5">.</tspan></text>
+</svg>

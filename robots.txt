@@ -1,0 +1,5 @@
+# This is a concept prototype that features real people as a mockup.
+# Search indexing is disabled by default. To allow search engines to index the
+# live site, delete this file (or replace the line below with: Allow: /).
+User-agent: *
+Disallow: /

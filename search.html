@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Northern Michigan · Overton Real Estate</title>
+<meta name="description" content="Search Northern Michigan real estate the way you would say it out loud. Live MLS inventory, translated filters, films instead of slideshows.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='18' height='18' rx='5' fill='none' stroke='%23EDEFF2' stroke-width='2.4'/%3E%3Ccircle cx='27' cy='8' r='4' fill='%2357E6C5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OVERTON · SEARCH (live IDX concept)
+   ============================================================ */
+:root{
+  --ink:#0A0C10; --ink-2:#0E1116; --ink-3:#12161D;
+  --bone:#F4F2EC; --surface:#FFFFFF;
+  --text-dark:#EDEFF2; --muted-dark:#9AA3AE;
+  --accent:#57E6C5; --accent-soft:rgba(87,230,197,.14); --accent-deep:#0E7E6B;
+  --border-d:rgba(255,255,255,.09);
+  --grad-dusk:linear-gradient(105deg,#6EE7D7 0%,#4AA8E8 60%,#7B8CF0 100%);
+  --radius:20px; --ease:cubic-bezier(.22,.8,.3,1);
+  --font-display:'Inter Tight',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --font-mono:'JetBrains Mono','SF Mono',monospace;
+  --container:min(1280px,94vw);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--text-dark);
+  font-family:var(--font-body);font-size:1rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--ink)}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.container{width:var(--container);margin-inline:auto}
+
+.grain{
+  position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:2000;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite;
+}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,2%)}40%{transform:translate(-3%,4%)}60%{transform:translate(2%,-2%)}80%{transform:translate(3%,3%)}}
+
+.eyebrow{
+  font-family:var(--font-mono);font-size:.74rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:.9em;
+}
+.eyebrow::before{content:"";width:2.2em;height:1px;background:currentColor;opacity:.6}
+.serif-acc{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* ---- nav ---- */
+.nav{position:fixed;inset:0 0 auto;z-index:1000;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.nav.scrolled{background:rgba(9,11,15,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom-color:var(--border-d)}
+.nav-inner{width:var(--container);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:.95rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:700;font-size:1.22rem;letter-spacing:-.02em}
+.brand .mark{width:30px;height:30px}
+.brand .mark .dot{transition:transform .5s var(--ease)}
+.brand:hover .mark .dot{transform:translate(2.5px,-2.5px)}
+.nav-links{display:flex;gap:2.1rem;list-style:none;align-items:center}
+.nav-links a{font-size:.92rem;font-weight:500;color:var(--muted-dark);transition:color .2s;padding:.55rem 0;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:.25rem;height:1.5px;width:0;background:var(--accent);transition:width .25s var(--ease)}
+.nav-links a:hover{color:var(--text-dark)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--text-dark)}
+.nav-links a.active::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:.65em 1.5em;
+  border-radius:999px;font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 6px 26px rgba(87,230,197,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(87,230,197,.42)}
+.btn-ghost{border:1px solid var(--border-d);color:var(--text-dark);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
+
+/* ---- search hero ---- */
+.shero{position:relative;padding:clamp(7.2rem,14vh,9.5rem) 0 2rem;isolation:isolate;overflow:hidden}
+.shero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(90% 70% at 85% -10%,#101826 0%,transparent 55%),
+  radial-gradient(70% 55% at 8% 100%,#0B1512 0%,transparent 55%),
+  linear-gradient(180deg,#0B0E14,var(--ink) 75%)}
+.shero h1{
+  font-family:var(--font-display);font-weight:650;letter-spacing:-.04em;
+  font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.0;margin-top:1.1rem;
+}
+.shero .sub{color:var(--muted-dark);max-width:40em;margin-top:1.1rem;font-size:1.05rem}
+.searchbar{
+  display:flex;gap:.7rem;margin-top:2rem;
+  background:var(--ink-3);border:1px solid var(--border-d);border-radius:18px;padding:.55rem;
+  transition:border-color .25s,box-shadow .25s;
+}
+.searchbar:focus-within{border-color:rgba(87,230,197,.5);box-shadow:0 0 0 4px rgba(87,230,197,.08)}
+.searchbar svg.icon{width:20px;height:20px;flex:none;align-self:center;margin-left:.7rem;stroke:var(--muted-dark);fill:none;stroke-width:1.8;stroke-linecap:round}
+#q{flex:1;background:none;border:none;outline:none;color:var(--text-dark);font-size:1.05rem;padding:.5rem .25rem;min-width:0}
+#q::placeholder{color:#5A6370}
+.searchbar .btn{min-height:48px}
+.suggest{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.suggest .s-lbl{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.18em;color:var(--muted-dark);text-transform:uppercase}
+.suggest button{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;
+  border:1px solid var(--border-d);border-radius:999px;padding:.5em 1em;color:var(--muted-dark);
+  transition:color .2s,border-color .2s,transform .2s;
+}
+.suggest button:hover{color:var(--text-dark);border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+
+/* ---- live pulse strip ---- */
+.pulse{
+  margin-top:1.8rem;border:1px solid var(--border-d);border-radius:14px;
+  background:rgba(255,255,255,.025);
+  display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;
+  padding:.8rem 1.2rem;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);
+}
+.pulse .live{display:flex;align-items:center;gap:.6em;color:var(--text-dark)}
+.pulse .live::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 0 rgba(87,230,197,.55);animation:pulsedot 2.2s ease-out infinite;
+}
+@keyframes pulsedot{0%{box-shadow:0 0 0 0 rgba(87,230,197,.55)}70%{box-shadow:0 0 0 9px rgba(87,230,197,0)}100%{box-shadow:0 0 0 0 rgba(87,230,197,0)}}
+.pulse b{color:var(--accent);font-weight:500}
+.pulse .spacer{flex:1}
+.pulse .refreshed{color:var(--muted-dark)}
+
+/* ---- translation chips ---- */
+.translation{margin-top:1.4rem;display:none}
+.translation.on{display:block}
+.translation .t-lbl{
+  font-family:var(--font-mono);font-size:.64rem;letter-spacing:.2em;color:var(--accent);
+  text-transform:uppercase;display:flex;align-items:center;gap:.8em;margin-bottom:.7rem;
+}
+.translation .t-lbl::after{content:"";flex:1;height:1px;background:var(--border-d)}
+.chips{display:flex;gap:.55rem;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid rgba(87,230,197,.35);background:rgba(87,230,197,.07);color:var(--text-dark);
+  border-radius:999px;padding:.5em .6em .5em 1em;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.chip:hover{border-color:rgba(87,230,197,.7);background:rgba(87,230,197,.12)}
+.chip .x{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:.85em;line-height:1}
+.chip.note{border-color:var(--border-d);background:rgba(255,255,255,.04);color:var(--muted-dark);text-transform:none}
+.chip.note b{color:var(--text-dark);font-weight:500;text-transform:uppercase}
+
+/* ---- status row + filters ---- */
+.statusrow{display:flex;gap:.6rem;flex-wrap:wrap;padding:1.3rem 0 0}
+.statusrow button{
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--border-d);border-radius:999px;padding:.6em 1.2em;color:var(--muted-dark);
+  transition:all .2s;min-height:38px;
+}
+.statusrow button:hover{color:var(--text-dark);border-color:rgba(255,255,255,.3)}
+.statusrow button.on{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:500}
+.statusrow button b{font-weight:500}
+.filters{
+  display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;
+  padding:1.1rem 0 1.4rem;border-bottom:1px solid var(--border-d);
+}
+.fgroup{display:flex;flex-direction:column;gap:.45rem}
+.fgroup .f-lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-dark)}
+.seg{display:flex;border:1px solid var(--border-d);border-radius:12px;overflow:hidden}
+.seg button{padding:.55em 1.05em;font-size:.86rem;font-weight:500;color:var(--muted-dark);border-right:1px solid var(--border-d);transition:background .2s,color .2s;min-height:42px}
+.seg button:last-child{border-right:none}
+.seg button:hover{color:var(--text-dark)}
+.seg button.on{background:var(--accent);color:var(--ink);font-weight:600}
+.fselect{position:relative}
+.fselect select{
+  appearance:none;-webkit-appearance:none;background:var(--ink-3);border:1px solid var(--border-d);
+  color:var(--text-dark);border-radius:12px;padding:.55em 2.4em .55em 1em;font-size:.86rem;min-height:42px;cursor:pointer;
+}
+.fselect::after{
+  content:"";position:absolute;right:.95em;top:50%;width:7px;height:7px;
+  border-right:1.5px solid var(--muted-dark);border-bottom:1.5px solid var(--muted-dark);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+.filters .spacer{flex:1}
+
+/* ---- results layout ---- */
+.results-wrap{display:grid;grid-template-columns:1fr minmax(360px,460px);gap:1.6rem;padding:1.6rem 0 5rem;align-items:start}
+.r-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.r-count{font-family:var(--font-display);font-weight:650;font-size:1.25rem;letter-spacing:-.02em}
+.r-count b{color:var(--accent)}
+.r-note{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)}
+.r-why{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);margin:.2rem 0 1.2rem}
+.r-why b{color:var(--text-dark);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 1.1rem}
+
+.card{border-radius:var(--radius);cursor:pointer;transition:transform .3s var(--ease);position:relative}
+.card:hover,.card.hot{transform:translateY(-5px)}
+.card.flash .poster{box-shadow:0 0 0 2px var(--accent),0 24px 60px -24px rgba(0,0,0,.7)}
+.card.uc{opacity:.78}
+.poster{
+  position:relative;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border-d);box-shadow:0 18px 50px -22px rgba(0,0,0,.65);
+  transition:box-shadow .3s var(--ease);
+}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,transparent 38%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.poster .studio{position:absolute;bottom:.85rem;right:1rem;z-index:2;font-family:var(--font-mono);font-size:.54rem;letter-spacing:.24em;color:rgba(255,255,255,.9)}
+.poster .dur{position:absolute;top:.75rem;right:.9rem;z-index:2;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:.22em .5em;color:#fff}
+.poster .photos{position:absolute;top:.75rem;right:.9rem;z-index:2;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);border-radius:6px;padding:.25em .55em}
+.poster .play{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:2;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:grid;place-items:center;transition:transform .3s var(--ease),background .3s;
+}
+.poster .play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.card:hover .play{transform:scale(1.12);background:rgba(255,255,255,.22)}
+.poster .st{
+  position:absolute;top:.75rem;left:.9rem;z-index:2;
+  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  border-radius:7px;padding:.3em .65em;
+}
+.st.new,.st.coming{background:var(--accent);color:var(--ink);font-weight:500}
+.st.improved{border:1px solid rgba(87,230,197,.65);color:var(--accent);background:rgba(10,12,16,.45)}
+.st.oh{border:1px solid rgba(255,255,255,.5);color:#fff;background:rgba(10,12,16,.45)}
+.st.uc{border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);background:rgba(10,12,16,.45)}
+.st.back{border:1px solid rgba(255,255,255,.5);color:#fff;background:rgba(10,12,16,.45)}
+.poster .wf-tag{
+  position:absolute;left:1rem;bottom:.85rem;z-index:2;
+  font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;color:var(--accent);
+  display:flex;align-items:center;gap:.5em;text-transform:uppercase;
+}
+.poster .wf-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.c-row{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;padding:.95rem .2rem 0}
+.c-name{font-family:var(--font-display);font-weight:650;font-size:1.05rem;letter-spacing:-.015em}
+.c-price{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;flex:none;text-align:right}
+.c-price .was{display:block;font-family:var(--font-mono);font-weight:400;font-size:.6rem;letter-spacing:.08em;color:var(--muted-dark);text-transform:uppercase}
+.c-meta{font-size:.84rem;color:var(--muted-dark);padding:.15rem .2rem 0}
+.c-live{
+  margin:.65rem .2rem 0;padding-top:.6rem;border-top:1px solid var(--border-d);
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted-dark);display:flex;flex-direction:column;gap:.35rem;
+}
+.c-live span{display:block;position:relative;padding-left:1.1em;line-height:1.7}
+.c-live span::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.8}
+.c-live b{color:var(--text-dark);font-weight:500}
+.c-live .ovt b{color:var(--accent)}
+
+.empty{
+  grid-column:1/-1;border:1px dashed var(--border-d);border-radius:var(--radius);
+  padding:3rem 2rem;text-align:center;color:var(--muted-dark);
+}
+.empty b{color:var(--text-dark);font-weight:600;display:block;font-family:var(--font-display);font-size:1.2rem;letter-spacing:-.01em;margin-bottom:.4rem}
+.empty a{color:var(--accent)}
+
+/* ---- map panel ---- */
+.map-panel{position:sticky;top:92px;background:var(--ink-2);border:1px solid var(--border-d);border-radius:var(--radius);overflow:hidden}
+.map-head{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:1rem 1.2rem;border-bottom:1px solid var(--border-d);
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark);
+}
+.map-head b{color:var(--accent);font-weight:500}
+.map-box{position:relative}
+#mapCanvas{width:100%;height:auto;display:block}
+.m-label{
+  position:absolute;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-dark);white-space:nowrap;pointer-events:none;opacity:.85;
+}
+.pin{
+  position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;z-index:3;background:none;
+}
+.pin i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(87,230,197,.7);transition:transform .25s var(--ease),box-shadow .25s}
+.pin.dim i{background:#5A6370;box-shadow:none}
+.pin:hover i,.pin.hot i{transform:scale(1.6);box-shadow:0 0 16px rgba(87,230,197,.95)}
+.pin .tip{
+  position:absolute;bottom:135%;left:50%;transform:translateX(-50%);
+  background:rgba(9,11,15,.92);border:1px solid var(--border-d);border-radius:10px;
+  padding:.45em .8em;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;
+  color:var(--text-dark);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5;
+}
+.pin:hover .tip,.pin.hot .tip{opacity:1}
+.pin .tip b{color:var(--accent);font-weight:500}
+.map-foot{
+  padding:.85rem 1.2rem;border-top:1px solid var(--border-d);
+  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark);
+  display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+}
+
+/* ---- toast ---- */
+.toast{
+  position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,16px);z-index:1500;
+  background:var(--ink-3);border:1px solid rgba(87,230,197,.4);border-radius:999px;
+  padding:.7em 1.4em;font-size:.9rem;opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--accent);font-weight:600}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--border-d);padding:2.2rem 0 2.6rem;background:#07090C}
+.foot-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-dark)}
+.foot-top .fb{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:-.02em;text-transform:none;color:var(--text-dark)}
+.foot-top .fb svg{width:22px;height:22px}
+.idx-note{font-size:.78rem;color:var(--muted-dark);max-width:62em;line-height:1.6}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.card.enter{animation:cardin .55s var(--ease) both}
+@keyframes cardin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .results-wrap{grid-template-columns:1fr}
+  .map-panel{position:static;order:-1}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .grid{grid-template-columns:1fr}
+  .searchbar{flex-wrap:wrap}
+  .searchbar .btn{width:100%;justify-content:center}
+  .pulse{gap:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .grain{animation:none}
+  .card.enter{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="Overton Real Estate, home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle class="dot" cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/>
+      </svg>
+      Overton
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="search.html" class="active" aria-current="page">Search</a></li>
+        <li><a href="index.html#work">The Work</a></li>
+        <li><a href="index.html#why">Why Overton</a></li>
+        <li><a href="index.html#market">The Market</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="index.html#contact">Talk to us</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ SEARCH HERO ============ -->
+<section class="shero">
+  <div class="container">
+    <p class="eyebrow">Search &middot; Live inventory &middot; Four counties</p>
+    <h1>Search like you&rsquo;d <span class="serif-acc">say it.</span></h1>
+    <p class="sub">Type it the way you&rsquo;d tell a friend. We translate it into the market&rsquo;s language, show our work, and hand anything that needs judgment to your agent.</p>
+
+    <form class="searchbar" id="searchForm" role="search" aria-label="Property search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="text" autocomplete="off" placeholder="Try: 3 beds on the water in Leelanau under $900K"
+             aria-label="Describe what you are looking for">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <div class="suggest" aria-label="Example searches">
+      <span class="s-lbl">Try</span>
+      <button type="button" data-q="waterfront under $1M">waterfront under $1M</button>
+      <button type="button" data-q="open houses this weekend">open houses this weekend</button>
+      <button type="button" data-q="new today">new today</button>
+      <button type="button" data-q="40 acres in Antrim with morning light">40 acres in Antrim</button>
+    </div>
+
+    <div class="pulse reveal in" aria-label="Live market pulse">
+      <span class="live">Live feed</span>
+      <span><b>218</b> active</span>
+      <span><b>9</b> new today</span>
+      <span><b>6</b> price improvements</span>
+      <span><b>14</b> open houses this weekend</span>
+      <span class="spacer"></span>
+      <span class="refreshed">Refreshed <b id="refreshedMin">3</b> min ago</span>
+    </div>
+
+    <div class="translation" id="translation">
+      <p class="t-lbl">The translation</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATUS + FILTERS ============ -->
+<section class="container">
+  <div class="statusrow" id="statusRow" role="group" aria-label="Status quick filters">
+    <button type="button" data-s="all" class="on">All</button>
+    <button type="button" data-s="new">New today</button>
+    <button type="button" data-s="oh">Open houses</button>
+    <button type="button" data-s="improved">Price improved</button>
+    <button type="button" data-s="overton">Overton Films</button>
+  </div>
+  <div class="filters">
+    <div class="fgroup">
+      <span class="f-lbl">Type</span>
+      <div class="seg" id="segType" role="group" aria-label="Property type">
+        <button type="button" data-v="all" class="on">All</button>
+        <button type="button" data-v="home">Homes</button>
+        <button type="button" data-v="land">Land</button>
+        <button type="button" data-v="water">Waterfront</button>
+      </div>
+    </div>
+    <div class="fgroup">
+      <span class="f-lbl">Beds</span>
+      <div class="fselect"><select id="selBeds" aria-label="Minimum bedrooms">
+        <option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option>
+      </select></div>
+    </div>
+    <div class="fgroup">
+      <span class="f-lbl">Price</span>
+      <div class="fselect"><select id="selPrice" aria-label="Price range">
+        <option value="any">Any</option>
+        <option value="0-500000">Under $500K</option>
+        <option value="500000-1000000">$500K to $1M</option>
+        <option value="1000000-99999999">$1M and up</option>
+      </select></div>
+    </div>
+    <div class="fgroup">
+      <span class="f-lbl">County</span>
+      <div class="fselect"><select id="selCounty" aria-label="County">
+        <option value="all">All four</option>
+        <option value="gt">Grand Traverse</option>
+        <option value="leelanau">Leelanau</option>
+        <option value="antrim">Antrim</option>
+        <option value="benzie">Benzie</option>
+      </select></div>
+    </div>
+    <div class="fgroup">
+      <span class="f-lbl">Sort</span>
+      <div class="fselect"><select id="selSort" aria-label="Sort order">
+        <option value="new">Newest on market</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="updated">Recently updated</option>
+      </select></div>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" id="alertBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      Get premiere alerts
+    </button>
+  </div>
+</section>
+
+<!-- ============ RESULTS + MAP ============ -->
+<section class="container results-wrap">
+  <div>
+    <div class="r-head">
+      <p class="r-count" id="rCount" aria-live="polite"><b>14</b> shown</p>
+      <p class="r-note" id="rNote">Sorted by newest on market</p>
+    </div>
+    <p class="r-why">Ranked by fit, then freshness. <b>No pay-to-play placement. Ever.</b></p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <aside class="map-panel" aria-label="Map of results">
+    <div class="map-head"><span>The service area</span><span><b id="pinCount">14</b> on the map</span></div>
+    <div class="map-box" id="mapBox">
+      <canvas id="mapCanvas" role="img" aria-label="Stylized dot map of the Overton service area, traced from the real shoreline: Grand Traverse Bay with the long Old Mission Peninsula between its two arms, Lake Leelanau to the west, Elk Lake and Torch Lake to the east, Crystal Lake to the southwest, and the Interlochen lakes. Glowing pins mark each matching listing."></canvas>
+      <span class="m-label" style="left:46%;top:71%">Traverse City</span>
+      <span class="m-label" style="left:62%;top:20%">Old Mission</span>
+      <span class="m-label" style="left:30%;top:8.5%">Suttons Bay</span>
+      <span class="m-label" style="left:80%;top:28%">Elk Rapids</span>
+      <span class="m-label" style="left:84%;top:55%">Torch Lake</span>
+      <span class="m-label" style="left:8%;top:80%">Crystal Lake</span>
+      <span class="m-label" style="left:25%;top:96%">Interlochen</span>
+      <span class="m-label" style="left:17%;top:30%">Lake Leelanau</span>
+      <div id="pins"></div>
+    </div>
+    <div class="map-foot">
+      <span>Live feed &middot; refreshed every 15 minutes</span>
+      <span>Prototype &middot; representative listings</span>
+    </div>
+  </aside>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <span class="fb">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="18" height="18" rx="5" fill="none" stroke="#EDEFF2" stroke-width="2.2"/><circle cx="26.5" cy="8.5" r="3.6" fill="var(--accent)"/></svg>
+        Overton
+      </span>
+      <span>&copy; 2026 Overton Real Estate &middot; Equal Housing Opportunity</span>
+      <span>Prototype &middot; for concept review</span>
+    </div>
+    <p class="idx-note">Listing information is provided through the regional MLS IDX program and is deemed reliable but not guaranteed. Listings are courtesy of their respective brokerages and are displayed with required attribution. Properties shown here are fictional and for concept review only.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============================================================
+     REPRESENTATIVE LIVE-FEED RECORDS
+     Shaped like RESO fields: status, DOM, price history, open
+     houses, media, and required courtesy-of attribution.
+     ============================================================ */
+  var POSTERS = {
+    dusk:"radial-gradient(70% 48% at 72% 30%,rgba(255,196,140,.55),transparent 60%),repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.045) 7px 8px),linear-gradient(168deg,#1A2440 0%,#3A4E7C 42%,#B07A62 74%,#E5AC85 100%)",
+    torch:"radial-gradient(80% 60% at 50% 110%,rgba(155,232,216,.6),transparent 70%),linear-gradient(170deg,#062A33 0%,#0B5E66 46%,#2FC1C4 82%,#9BE8D8 100%)",
+    orchard:"radial-gradient(60% 50% at 24% 22%,rgba(214,255,183,.3),transparent 65%),linear-gradient(162deg,#15251B 0%,#2C5237 52%,#7FAD64 100%)",
+    harbor:"radial-gradient(55% 40% at 30% 25%,rgba(140,200,255,.3),transparent 60%),linear-gradient(170deg,#0D1B2A 0%,#1F3A56 50%,#5E89A8 100%)",
+    winter:"radial-gradient(50% 40% at 30% 80%,rgba(255,193,120,.35),transparent 60%),linear-gradient(168deg,#222A38 0%,#46536B 52%,#C2CEE0 100%)",
+    photoA:"linear-gradient(168deg,#33373E 0%,#555B63 50%,#8B8F93 100%)",
+    photoB:"linear-gradient(165deg,#3A4038 0%,#5C655A 55%,#909A8C 100%)",
+    photoC:"linear-gradient(160deg,#3E3833 0%,#6A5F54 55%,#A39782 100%)"
+  };
+
+  // status: active | new | improved | oh | uc | back | coming
+  var LISTINGS = [
+    {id:1,  name:"The Lantern, Old Mission",      area:"Old Mission Peninsula", tags:["old mission","peninsula","bay"], county:"gt",       price:1180000, type:"home", beds:4, baths:3, sqft:2940, water:"private", frontage:96,  dom:0,  status:"new",      oh:"Sat 11 to 1", overton:true,  dur:"3:48", poster:"dusk",    pin:{x:.628,y:.281}},
+    {id:2,  name:"The Boathook, Suttons Bay",     area:"Suttons Bay",           tags:["suttons bay","bay"],            county:"leelanau", price:1490000, was:1565000, type:"home", beds:4, baths:4, sqft:3150, water:"private", frontage:110, dom:9,  status:"improved", overton:true,  dur:"4:05", poster:"harbor",  pin:{x:.396,y:.135}},
+    {id:3,  name:"Two Pines, Interlochen",        area:"Interlochen",           tags:["interlochen"],                  county:"gt",       price:429000,  type:"home", beds:3, baths:2, sqft:1640, water:"none",             dom:4,  status:"active",   overton:true,  dur:"2:27", poster:"winter",  pin:{x:.306,y:.905}},
+    {id:4,  name:"The Long Dock, Torch Lake",     area:"Torch Lake",            tags:["torch","torch lake"],           county:"antrim",   price:2350000, type:"home", beds:5, baths:5, sqft:4080, water:"private", frontage:102, dom:6,  status:"oh", oh:"Sun 12 to 2", overton:true, dur:"4:32", poster:"torch",  pin:{x:.918,y:.41}},
+    {id:5,  name:"The Cherry Block",              area:"Old Mission Peninsula", tags:["old mission","peninsula"],      county:"gt",       price:874000,  type:"home", beds:5, baths:3, sqft:3320, water:"none",             dom:0,  status:"coming",   overton:true,  dur:"premieres Thu", poster:"orchard", pin:{x:.603,y:.479}},
+    {id:6,  name:"514 Sixth St",                  area:"Central, Traverse City",tags:["traverse city","tc","central"], county:"gt",       price:689000,  type:"home", beds:3, baths:2, sqft:1980, water:"none",             dom:12, status:"active",   courtesy:"Coldwell Banker Schmidt",          photos:28, poster:"photoC", pin:{x:.479,y:.723}},
+    {id:7,  name:"8240 East Bay Shore Dr",        area:"Acme",                  tags:["acme","east bay","bay"],        county:"gt",       price:945000,  type:"home", beds:4, baths:3, sqft:2410, water:"shared",           dom:18, status:"oh", oh:"Sat 1 to 3", courtesy:"Century 21 Northland", photos:41, poster:"photoA", pin:{x:.625,y:.66}},
+    {id:8,  name:"00 Center Rd, Kingsley",        area:"Kingsley · 42 acres",   tags:["kingsley","south"],             county:"gt",       price:419000,  type:"land", acres:42,                                            dom:33, status:"active",   courtesy:"Real Estate One",                  photos:12, poster:"photoB", pin:{x:.516,y:.874}},
+    {id:9,  name:"4471 Orchard Hill Rd",          area:"Leelanau County",       tags:["leelanau","orchard"],           county:"leelanau", price:799000,  type:"home", beds:4, baths:3, sqft:2680, water:"none",             dom:26, status:"active",   courtesy:"Keller Williams",                  photos:35, poster:"photoB", pin:{x:.337,y:.265}},
+    {id:10, name:"207 River St",                  area:"Elk Rapids",            tags:["elk rapids","village"],         county:"antrim",   price:512000,  type:"home", beds:3, baths:2, sqft:1760, water:"none",             dom:21, status:"uc",       courtesy:"Remax Bayshore",                   photos:24, poster:"photoC", pin:{x:.786,y:.317}},
+    {id:11, name:"00 Valley Rd",                  area:"Antrim County · 40 acres", tags:["antrim","wooded"],           county:"antrim",   price:189000,  type:"land", acres:40,                                            dom:47, status:"active",   courtesy:"Wentworth Real Estate Group",      photos:9,  poster:"photoB", pin:{x:.92,y:.59}},
+    {id:12, name:"1689 Crystal Dr",               area:"Crystal Lake, Frankfort",tags:["crystal","crystal lake","frankfort"], county:"benzie", price:1050000, was:1125000, type:"home", beds:3, baths:2, sqft:1880, water:"private", frontage:75, dom:31, status:"improved", courtesy:"Berkshire Hathaway HomeServices", photos:33, poster:"photoA", pin:{x:.151,y:.875}},
+    {id:13, name:"9214 Platte Rd",                area:"Benzie County",         tags:["benzie","platte","cabin"],      county:"benzie",   price:345000,  type:"home", beds:2, baths:1, sqft:1040, water:"shared",           dom:58, status:"back",     courtesy:"Key Realty",                       photos:19, poster:"photoB", pin:{x:.237,y:.905}},
+    {id:14, name:"3650 N Bayshore Dr",            area:"Kewadin",               tags:["kewadin","east bay"],           county:"antrim",   price:738000,  type:"home", beds:3, baths:3, sqft:2150, water:"shared",           dom:14, status:"active",   courtesy:"Traverse Real Estate",             photos:27, poster:"photoA", pin:{x:.814,y:.218}}
+  ];
+
+  var state = { status:"all", type:"all", beds:0, priceMin:0, priceMax:Infinity, county:"all", sort:"new", waterOnly:false, acresMin:0, areaTag:"", notes:[] };
+
+  var fmtPrice = function(n){
+    if(n >= 1000000) return "$" + (n/1000000).toFixed(n % 1000000 === 0 ? 0 : 2).replace(/\.?0+$/,"") + "M";
+    return "$" + Math.round(n/1000) + "K";
+  };
+  var fmtFull = function(n){ return "$" + n.toLocaleString("en-US"); };
+
+  /* ============================================================
+     NL PARSER (deterministic stand-in; production uses an LLM)
+     ============================================================ */
+  function parseQuery(raw){
+    var q = " " + raw.toLowerCase().replace(/[,!?]/g," ") + " ";
+    function take(re){ var m = q.match(re); if(m){ q = q.replace(re," "); } return m; }
+    var s = { status:"all", type:"all", beds:0, priceMin:0, priceMax:Infinity, county:"all", waterOnly:false, acresMin:0, areaTag:"", notes:[] };
+    function money(numStr, suffix){
+      var n = parseFloat(numStr.replace(/,/g,""));
+      if(suffix === "m") n *= 1000000;
+      else if(suffix === "k") n *= 1000;
+      else if(n < 10) n *= 1000000;
+      else if(n < 10000) n *= 1000;
+      return n;
+    }
+    var m;
+    if((m = take(/\$?([\d.,]+)\s*([km])?\s*(?:to|thru|through)\s*\$?([\d.,]+)\s*([km])?/))){ s.priceMin = money(m[1],m[2]); s.priceMax = money(m[3],m[4]); }
+    if((m = take(/(?:under|below|less than|max|up to|no more than)\s*\$?([\d.,]+)\s*([km])?/))) s.priceMax = money(m[1],m[2]);
+    if((m = take(/(?:over|above|more than|at least)\s*\$?([\d.,]+)\s*([km])?(?!\s*(?:bed|bath|acre))/))) s.priceMin = money(m[1],m[2]);
+    if((m = take(/(\d+)\s*\+?\s*(?:bed(?:room)?s?|bd|br)\b/))) s.beds = parseInt(m[1],10);
+    if((m = take(/(\d+)\s*\+?\s*acres?\b/))){ s.acresMin = parseInt(m[1],10); s.type = "land"; }
+    if(take(/\b(?:open house(?:s)?|open this weekend|open sat(?:urday)?|open sun(?:day)?)\b/)) s.status = "oh";
+    if(take(/\b(?:price (?:drop|cut|improved|reduced)|reduced|improved)\b/)) s.status = "improved";
+    if(take(/\b(?:new today|just listed|new listings?|new)\b/)) s.status = "new";
+    if(take(/\b(?:waterfront|lakefront|on the water|on water|frontage|water access)\b/)) s.waterOnly = true;
+    if(take(/\btorch(?:\s*lake)?\b/)){ s.county = "antrim"; s.waterOnly = true; s.areaTag = "torch"; }
+    if(take(/\bcrystal(?:\s*lake)?\b/)){ s.county = "benzie"; s.waterOnly = true; s.areaTag = "crystal"; }
+    if(take(/\bgrand traverse\b/)) s.county = "gt";
+    if(take(/\bleelanau\b/)) s.county = "leelanau";
+    if(take(/\bantrim\b/)) s.county = "antrim";
+    if(take(/\bbenzie\b/)) s.county = "benzie";
+    var towns = {"traverse city":["gt","traverse city"],"old mission":["gt","old mission"],"suttons bay":["leelanau","suttons bay"],"elk rapids":["antrim","elk rapids"],"acme":["gt","acme"],"interlochen":["gt","interlochen"],"kingsley":["gt","kingsley"],"frankfort":["benzie","frankfort"],"kewadin":["antrim","kewadin"]};
+    Object.keys(towns).forEach(function(t){
+      if(q.indexOf(" " + t + " ") !== -1){ take(new RegExp("\\b" + t + "\\b")); s.county = towns[t][0]; s.areaTag = towns[t][1]; }
+    });
+    if(take(/\b(?:land|acreage|lot|parcel|vacant)\b/)) s.type = "land";
+    if(take(/\b(?:house|home|condo|cabin|cottage|farmhouse)\b/)){ if(s.type === "all") s.type = "home"; }
+    take(/\b(?:near|in|on|the|with|a|an|of|for|to|at|and|me|around|by|this|weekend)\b/g);
+    var leftover = q.replace(/\s+/g," ").trim();
+    if(leftover.length > 2) s.notes = [leftover];
+    return s;
+  }
+
+  /* ============================================================
+     CHIPS
+     ============================================================ */
+  var chipsEl = document.getElementById("chips");
+  var translationEl = document.getElementById("translation");
+  function renderChips(){
+    var items = [];
+    if(state.status === "new") items.push({k:"status", t:"STATUS: NEW TODAY"});
+    if(state.status === "oh") items.push({k:"status", t:"OPEN HOUSES"});
+    if(state.status === "improved") items.push({k:"status", t:"PRICE IMPROVED"});
+    if(state.status === "overton") items.push({k:"status", t:"OVERTON FILMS"});
+    if(state.type === "home") items.push({k:"type", t:"TYPE: HOMES"});
+    if(state.type === "land") items.push({k:"type", t:"TYPE: LAND"});
+    if(state.waterOnly) items.push({k:"water", t:"WATERFRONT"});
+    if(state.beds > 0) items.push({k:"beds", t:"BEDS &ge; " + state.beds});
+    if(state.acresMin > 0) items.push({k:"acres", t:"ACRES &ge; " + state.acresMin});
+    if(state.priceMax !== Infinity && state.priceMin > 0) items.push({k:"price", t:fmtPrice(state.priceMin) + " TO " + fmtPrice(state.priceMax)});
+    else if(state.priceMax !== Infinity) items.push({k:"price", t:"&le; " + fmtPrice(state.priceMax)});
+    else if(state.priceMin > 0) items.push({k:"price", t:"&ge; " + fmtPrice(state.priceMin)});
+    if(state.county !== "all"){
+      var names = {gt:"GRAND TRAVERSE", leelanau:"LEELANAU", antrim:"ANTRIM", benzie:"BENZIE"};
+      items.push({k:"county", t:"COUNTY: " + names[state.county]});
+    }
+    if(state.areaTag) items.push({k:"area", t:"AREA: " + state.areaTag.toUpperCase()});
+    var html = items.map(function(it){
+      return '<button class="chip" data-k="' + it.k + '" aria-label="Remove filter ' + it.t.replace(/&[a-z]+;/g," ") + '">' + it.t + '<span class="x" aria-hidden="true">&times;</span></button>';
+    }).join("");
+    html += state.notes.map(function(n){
+      return '<button class="chip note" data-k="note" aria-label="Remove agent note"><b>FOR YOUR AGENT:</b>&nbsp;&ldquo;' + n + '&rdquo;<span class="x" aria-hidden="true">&times;</span></button>';
+    }).join("");
+    chipsEl.innerHTML = html;
+    translationEl.classList.toggle("on", items.length > 0 || state.notes.length > 0);
+  }
+  chipsEl.addEventListener("click", function(e){
+    var chip = e.target.closest(".chip"); if(!chip) return;
+    var k = chip.getAttribute("data-k");
+    if(k === "status") state.status = "all";
+    if(k === "type") state.type = "all";
+    if(k === "water") state.waterOnly = false;
+    if(k === "beds") state.beds = 0;
+    if(k === "acres") state.acresMin = 0;
+    if(k === "price"){ state.priceMin = 0; state.priceMax = Infinity; }
+    if(k === "county") state.county = "all";
+    if(k === "area") state.areaTag = "";
+    if(k === "note") state.notes = [];
+    syncControls(); apply();
+  });
+
+  /* ============================================================
+     CARDS
+     ============================================================ */
+  var grid = document.getElementById("grid");
+  function statusPill(l){
+    if(l.status === "new") return '<span class="st new">New today</span>';
+    if(l.status === "coming") return '<span class="st coming">Coming soon</span>';
+    if(l.status === "improved") return '<span class="st improved">Price improved</span>';
+    if(l.status === "oh" && l.oh) return '<span class="st oh">Open ' + l.oh + '</span>';
+    if(l.status === "uc") return '<span class="st uc">Under contract</span>';
+    if(l.status === "back") return '<span class="st back">Back on market</span>';
+    if(l.oh) return '<span class="st oh">Open ' + l.oh + '</span>';
+    return "";
+  }
+  function liveHTML(l){
+    var lines = [];
+    var domLine = l.status === "coming" ? "Premieres Thursday &middot; film first, showings after"
+      : "<b>" + (l.dom === 0 ? "Listed today" : l.dom + " days on market") + "</b>" +
+        (l.was ? " &middot; was " + fmtFull(l.was) : "") +
+        (l.status === "back" ? " &middot; back on market" : "");
+    lines.push("<span>" + domLine + "</span>");
+    if(l.overton){
+      lines.push('<span class="ovt">Listed by <b>Overton Real Estate</b> &middot; film, story, premiere included</span>');
+    } else {
+      lines.push("<span>Listing courtesy of <b>" + l.courtesy + "</b></span>");
+    }
+    return lines.join("");
+  }
+  function cardHTML(l, idx){
+    var meta = l.type === "home"
+      ? l.beds + " bd &middot; " + l.baths + " ba &middot; " + l.sqft.toLocaleString("en-US") + " sqft &middot; " + l.area
+      : l.area;
+    var wf = l.water === "private" ? '<span class="wf-tag">Private waterfront' + (l.frontage ? " &middot; " + l.frontage + "&prime;" : "") + '</span>'
+           : l.water === "shared" ? '<span class="wf-tag">Shared water access</span>' : "";
+    var media = l.overton
+      ? '<span class="dur">' + l.dur + '</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="studio">OVERTON&nbsp;FILMS</span>'
+      : '<span class="photos">' + l.photos + ' photos</span>';
+    var was = l.was ? '<span class="was">was ' + fmtPrice(l.was) + '</span>' : "";
+    return '<article class="card enter' + (l.status === "uc" ? " uc" : "") + '" data-id="' + l.id + '" tabindex="0" style="animation-delay:' + (reduced ? 0 : Math.min(idx*60, 420)) + 'ms">' +
+      '<div class="poster" style="background:' + POSTERS[l.poster] + '">' + statusPill(l) + media + wf + '</div>' +
+      '<div class="c-row"><h3 class="c-name">' + l.name + '</h3><span class="c-price">' + fmtFull(l.price) + was + '</span></div>' +
+      '<p class="c-meta">' + meta + '</p>' +
+      '<div class="c-live">' + liveHTML(l) + '</div>' +
+    '</article>';
+  }
+
+  /* ============================================================
+     FILTER + SORT + RENDER
+     ============================================================ */
+  var rCount = document.getElementById("rCount");
+  var rNote = document.getElementById("rNote");
+  var pinCount = document.getElementById("pinCount");
+  function currentResults(){
+    var out = LISTINGS.filter(function(l){
+      if(state.status === "new" && l.status !== "new" && l.status !== "coming") return false;
+      if(state.status === "oh" && !l.oh) return false;
+      if(state.status === "improved" && l.status !== "improved") return false;
+      if(state.status === "overton" && !l.overton) return false;
+      if(state.type === "home" && l.type !== "home") return false;
+      if(state.type === "land" && l.type !== "land") return false;
+      if((state.type === "water" || state.waterOnly) && l.water === "none") return false;
+      if(state.type === "water" && l.type === "land") return false;
+      if(state.beds > 0 && (l.type !== "home" || l.beds < state.beds)) return false;
+      if(state.acresMin > 0 && (l.type !== "land" || l.acres < state.acresMin)) return false;
+      if(l.price < state.priceMin || l.price > state.priceMax) return false;
+      if(state.county !== "all" && l.county !== state.county) return false;
+      if(state.areaTag && l.tags.indexOf(state.areaTag) === -1) return false;
+      return true;
+    });
+    var sorts = {
+      "new": function(a,b){ return a.dom - b.dom; },
+      "price-asc": function(a,b){ return a.price - b.price; },
+      "price-desc": function(a,b){ return b.price - a.price; },
+      "updated": function(a,b){ return (b.was ? 1 : 0) - (a.was ? 1 : 0) || a.dom - b.dom; }
+    };
+    return out.sort(sorts[state.sort] || sorts["new"]);
+  }
+  function apply(){
+    var res = currentResults();
+    if(res.length){
+      grid.innerHTML = res.map(cardHTML).join("");
+    } else {
+      grid.innerHTML = '<div class="empty"><b>Nothing matches that.</b>A filter is doing too much work. Loosen one, or hand the ask to a human: <a href="mailto:hello@overton.re">hello@overton.re</a></div>';
+    }
+    var sortNames = {"new":"newest on market","price-asc":"price, low to high","price-desc":"price, high to low","updated":"recently updated"};
+    rCount.innerHTML = "<b>" + res.length + "</b> shown";
+    rNote.textContent = "Sorted by " + sortNames[state.sort];
+    pinCount.textContent = res.length;
+    renderChips();
+    renderPins(res);
+    bindCardHover();
+  }
+
+  /* ---- controls ---- */
+  var statusRow = document.getElementById("statusRow");
+  statusRow.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    statusRow.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    state.status = b.getAttribute("data-s");
+    apply();
+  });
+  var segType = document.getElementById("segType");
+  segType.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    segType.querySelectorAll("button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    var v = b.getAttribute("data-v");
+    state.type = v;
+    state.waterOnly = v === "water" ? true : (v === "all" ? state.waterOnly : false);
+    apply();
+  });
+  document.getElementById("selBeds").addEventListener("change", function(){ state.beds = parseInt(this.value,10); apply(); });
+  document.getElementById("selPrice").addEventListener("change", function(){
+    if(this.value === "any"){ state.priceMin = 0; state.priceMax = Infinity; }
+    else { var p = this.value.split("-"); state.priceMin = +p[0]; state.priceMax = +p[1]; }
+    apply();
+  });
+  document.getElementById("selCounty").addEventListener("change", function(){ state.county = this.value; apply(); });
+  document.getElementById("selSort").addEventListener("change", function(){ state.sort = this.value; apply(); });
+  function syncControls(){
+    document.getElementById("selBeds").value = String(state.beds || 0);
+    document.getElementById("selCounty").value = state.county;
+    var pv = "any";
+    if(state.priceMax === 500000 && state.priceMin === 0) pv = "0-500000";
+    else if(state.priceMin === 500000 && state.priceMax === 1000000) pv = "500000-1000000";
+    else if(state.priceMin === 1000000) pv = "1000000-99999999";
+    document.getElementById("selPrice").value = pv;
+    segType.querySelectorAll("button").forEach(function(b){
+      var v = b.getAttribute("data-v");
+      b.classList.toggle("on", v === state.type || (v === "all" && state.type === "all"));
+    });
+    statusRow.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-s") === state.status);
+    });
+  }
+
+  /* ---- search submit ---- */
+  var form = document.getElementById("searchForm");
+  var input = document.getElementById("q");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!input.value.trim()) return;
+    var s = parseQuery(input.value);
+    state.status = s.status; state.type = s.type; state.beds = s.beds;
+    state.priceMin = s.priceMin; state.priceMax = s.priceMax;
+    state.county = s.county; state.waterOnly = s.waterOnly; state.acresMin = s.acresMin;
+    state.areaTag = s.areaTag; state.notes = s.notes;
+    syncControls(); apply();
+  });
+  document.querySelectorAll(".suggest button").forEach(function(b){
+    b.addEventListener("click", function(){
+      input.value = b.getAttribute("data-q");
+      form.dispatchEvent(new Event("submit", {cancelable:true}));
+      input.focus();
+    });
+  });
+
+  /* ---- premiere alerts ---- */
+  var toast = document.getElementById("toast"), toastT;
+  document.getElementById("alertBtn").addEventListener("click", function(){
+    toast.innerHTML = "Saved. <b>You get the films first.</b>";
+    toast.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove("on"); }, 3200);
+  });
+
+  /* ---- feed freshness ticker ---- */
+  var refreshedMin = document.getElementById("refreshedMin");
+  var mins = 3;
+  setInterval(function(){
+    mins += 1;
+    if(mins > 14){ mins = 0; }
+    refreshedMin.textContent = mins === 0 ? "0" : String(mins);
+  }, 60000);
+
+  /* ============================================================
+     MAP · service area traced from the real shoreline
+     ============================================================ */
+  var canvas = document.getElementById("mapCanvas");
+  var pinsEl = document.getElementById("pins");
+  var clampN = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
+  var easeC = function(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
+  var BAY = [
+    [.318,-.060],[.310,.052],[.290,.072],
+    [.262,.078],[.250,.094],[.258,.110],[.276,.118],
+    [.262,.150],[.246,.200],[.234,.255],[.227,.312],[.222,.370],[.224,.428],
+    [.229,.485],[.236,.540],[.246,.592],[.259,.642],[.275,.690],[.295,.736],
+    [.315,.770],[.342,.800],[.366,.820],[.383,.816],
+    [.420,.832],[.470,.838],[.520,.838],[.560,.833],[.585,.842],[.610,.840],
+    [.630,.830],[.646,.808],
+    [.668,.770],[.690,.722],[.712,.668],[.733,.610],[.752,.550],[.770,.488],
+    [.785,.430],[.798,.395],[.808,.383],[.820,.390],
+    [.832,.340],[.848,.282],[.864,.222],[.880,.162],[.896,.104],[.910,.055],[.927,-.060]
+  ];
+  var OMP = [
+    [.400,.816],[.387,.734],[.393,.652],[.408,.575],[.425,.506],[.442,.445],
+    [.463,.383],[.497,.363],[.489,.339],
+    [.514,.290],[.544,.237],[.574,.184],[.604,.131],[.633,.082],[.659,.047],[.673,.037],
+    [.684,.042],[.690,.069],[.680,.098],[.693,.118],[.707,.110],
+    [.719,.155],[.724,.208],[.719,.265],[.706,.322],[.690,.379],[.672,.436],
+    [.653,.493],[.633,.548],[.612,.604],[.591,.657],[.568,.711],[.549,.759],
+    [.537,.795],[.534,.820],[.500,.880],[.420,.880]
+  ];
+  var LAKE_LEELANAU = [
+    [.085,.055],[.068,.105],[.055,.165],[.044,.230],[.036,.300],[.030,.370],
+    [.028,.435],[.032,.490],[.040,.522],[.052,.508],[.058,.455],[.056,.390],
+    [.058,.318],[.064,.245],[.073,.175],[.085,.108],[.092,.060]
+  ];
+  var ELK_LAKE = [
+    [.935,.392],[.925,.450],[.920,.515],[.922,.580],[.928,.645],[.937,.708],
+    [.948,.762],[.962,.800],[.972,.770],[.972,.705],[.965,.638],[.957,.570],
+    [.950,.502],[.945,.440],[.940,.398]
+  ];
+  var TORCH = [
+    [1.045,.300],[1.036,.370],[1.034,.448],[1.038,.525],[1.046,.598],[1.056,.655],
+    [1.068,.695],[1.082,.655],[1.086,.585],[1.082,.505],[1.075,.428],[1.068,.355],[1.060,.295]
+  ];
+  var CRYSTAL = [
+    [-.300,1.045],[-.262,1.026],[-.205,1.018],[-.145,1.022],[-.098,1.038],
+    [-.112,1.062],[-.170,1.072],[-.245,1.066]
+  ];
+  var SMALLS = [{x:.045,y:1.115,r:.024},{x:.105,y:1.142,r:.018}]; // Green and Duck, Interlochen
+  var ISLANDS = [{x:.438,y:.445,r:.012},{x:.448,y:.431,r:.005}];  // Power and Bassett
+  var OX=.256, SX=.62, OY=.044, SY=.79;
+  function inPoly(x,y,poly){
+    var inside = false;
+    for(var i=0,j=poly.length-1;i<poly.length;j=i++){
+      var xi=poly[i][0], yi=poly[i][1], xj=poly[j][0], yj=poly[j][1];
+      if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function isWater(sx,sy){
+    if(inPoly(sx,sy,BAY) && !inPoly(sx,sy,OMP)) return true;
+    if(inPoly(sx,sy,LAKE_LEELANAU) || inPoly(sx,sy,ELK_LAKE) || inPoly(sx,sy,TORCH) || inPoly(sx,sy,CRYSTAL)) return true;
+    for(var i=0;i<SMALLS.length;i++){ if(Math.hypot(sx-SMALLS[i].x, sy-SMALLS[i].y) < SMALLS[i].r) return true; }
+    return false;
+  }
+  function isIsland(sx,sy){
+    for(var i=0;i<ISLANDS.length;i++){ if(Math.hypot(sx-ISLANDS[i].x, sy-ISLANDS[i].y) < ISLANDS[i].r) return true; }
+    return false;
+  }
+  var ctx = canvas.getContext("2d");
+  var dots = [], W=0, H=0, DPR=1, assembled = reduced ? 1 : 0, running=false, t0=null;
+  function buildMap(){
+    var cssW = canvas.parentElement.clientWidth;
+    var cssH = Math.round(cssW * 1.04);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = cssW; H = cssH;
+    canvas.width = cssW*DPR; canvas.height = cssH*DPR;
+    canvas.style.height = cssH + "px";
+    dots = [];
+    var gap = Math.max(5, cssW/115);
+    for(var gx=gap/2; gx<cssW; gx+=gap){
+      for(var gy=gap/2; gy<cssH; gy+=gap){
+        var nx = gx/cssW, ny = gy/cssH;
+        var sx = (nx - OX)/SX, sy = (ny - OY)/SY;
+        var island = isIsland(sx,sy);
+        var water = !island && isWater(sx,sy);
+        var d = Math.hypot(nx-.55, ny-.48);
+        var vig = clampN(1.25 - d*1.7, 0, 1);
+        var a;
+        if(water) a = .55 + Math.random()*.3;
+        else { a = .085*vig + Math.random()*.05; if(island) a = .85; if(a < .035) continue; }
+        dots.push({x:gx,y:gy,sx2:gx+(Math.random()-.5)*cssW*.4,sy2:gy+(Math.random()-.5)*cssH*.4,delay:Math.random()*.4,water:water,island:island,a:a,ph:(nx*9+ny*7)*Math.PI});
+      }
+    }
+  }
+  function drawMap(ts){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    var r = Math.max(1, W/520);
+    var sh = ts/1000;
+    for(var i=0;i<dots.length;i++){
+      var d = dots[i];
+      var ap = clampN((assembled - d.delay)/.6, 0, 1);
+      if(ap <= 0) continue;
+      var e = easeC(ap);
+      var x = d.sx2 + (d.x - d.sx2)*e, y = d.sy2 + (d.y - d.sy2)*e;
+      var alpha = d.a * e;
+      if(d.water && !reduced) alpha *= .75 + .25*Math.sin(sh*1.4 + d.ph);
+      ctx.fillStyle = d.island ? "rgba(244,242,236," + alpha + ")"
+                    : d.water ? "rgba(87,230,197," + (alpha*.85) + ")"
+                    : "rgba(237,239,242," + alpha + ")";
+      ctx.beginPath();
+      ctx.arc(x, y, d.water ? r : r*.78, 0, 6.2832);
+      ctx.fill();
+    }
+  }
+  function loop(ts){
+    if(!running) return;
+    if(t0 === null) t0 = ts;
+    if(!reduced && assembled < 1) assembled = clampN((ts - t0)/1700, 0, 1);
+    drawMap(ts);
+    if(reduced && assembled >= 1){ running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  function startMap(){ if(!running){ running = true; requestAnimationFrame(loop); } }
+  buildMap(); drawMap(0);
+  window.addEventListener("resize", function(){ buildMap(); if(!running) drawMap(0); }, {passive:true});
+  var mio = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting) startMap(); else running = false; });
+  }, {threshold:.2});
+  mio.observe(canvas);
+  if(reduced || document.hidden){ assembled = 1; drawMap(0); }
+
+  /* ---- pins ---- */
+  function renderPins(res){
+    var ids = res.map(function(l){ return l.id; });
+    pinsEl.innerHTML = LISTINGS.filter(function(l){ return ids.indexOf(l.id) !== -1; }).map(function(l){
+      return '<button class="pin' + (l.status === "uc" ? " dim" : "") + '" data-id="' + l.id + '" style="left:' + (l.pin.x*100) + '%;top:' + (l.pin.y*100) + '%" aria-label="' + l.name + ", " + fmtFull(l.price) + '">' +
+        '<i></i><span class="tip">' + l.name + ' &middot; <b>' + fmtPrice(l.price) + '</b></span></button>';
+    }).join("");
+    pinsEl.querySelectorAll(".pin").forEach(function(p){
+      var id = p.getAttribute("data-id");
+      p.addEventListener("mouseenter", function(){ var c = grid.querySelector('.card[data-id="' + id + '"]'); if(c) c.classList.add("hot"); });
+      p.addEventListener("mouseleave", function(){ var c = grid.querySelector('.card[data-id="' + id + '"]'); if(c) c.classList.remove("hot"); });
+      p.addEventListener("click", function(){
+        var c = grid.querySelector('.card[data-id="' + id + '"]');
+        if(!c) return;
+        c.scrollIntoView({behavior:reduced ? "auto" : "smooth", block:"center"});
+        c.classList.add("flash");
+        setTimeout(function(){ c.classList.remove("flash"); }, 1600);
+      });
+    });
+  }
+  function bindCardHover(){
+    grid.querySelectorAll(".card").forEach(function(c){
+      var id = c.getAttribute("data-id");
+      c.addEventListener("mouseenter", function(){ var p = pinsEl.querySelector('.pin[data-id="' + id + '"]'); if(p) p.classList.add("hot"); });
+      c.addEventListener("mouseleave", function(){ var p = pinsEl.querySelector('.pin[data-id="' + id + '"]'); if(p) p.classList.remove("hot"); });
+    });
+  }
+
+  /* ---- nav ---- */
+  var nav = document.getElementById("nav");
+  window.addEventListener("scroll", function(){ nav.classList.toggle("scrolled", window.scrollY > 24); }, {passive:true});
+  nav.classList.toggle("scrolled", window.scrollY > 24);
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# OS cruft
+.DS_Store
+**/.DS_Store
+
+# Internal docs (kept local, not for the public site or repo)
+OVERTON-FOUNDATIONS.md
+RESTART-PROMPT.md
+RESOURCES.md
+
+# Dev-only asset build scripts and their source inputs
+brand/build_*.py
+brand/headshots/
+
+# Experimental work, not part of the live suite
+react/
+animated-hero.html
+display-cards.html
+
+# Local deploy test artifacts
+/deploy-test/
